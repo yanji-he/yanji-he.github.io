@@ -4,6 +4,7 @@ Thumbs.db
 *.aux
 *.tex
 *.pdf
+!/cv/何言基_简历_2026.pdf
 .env*
 node_modules/
 .vscode/
