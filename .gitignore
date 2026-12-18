@@ -4,6 +4,8 @@ Thumbs.db
 *.aux
 *.tex
 *.pdf
+!/cv/Yanji-He-CV.pdf
+!/cv/Yanji-He-CV-zh.pdf
 .env*
 node_modules/
 .vscode/

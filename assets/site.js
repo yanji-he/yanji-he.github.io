@@ -4,7 +4,8 @@
   'use strict';
   const get = selector => document.querySelector(selector);
   const root = document.documentElement;
-  const links = [...document.querySelectorAll('.glass-nav a')];
+  const links = [...document.querySelectorAll('.glass-nav a[href^="#"]')];
+  const cvLinks = document.querySelectorAll('.cv-nav,.view-cv');
   const indicator = get('.glass-nav-indicator');
   const progress = get('.reading-progress');
   const top = get('#backToTop');
@@ -45,6 +46,8 @@
   }
   function localize() {
     document.title = text('Yanji He · 何言基', '何言基 · Yanji He');
+    const cvPath = location.protocol === 'file:' ? 'cv/index.html' : 'cv/';
+    cvLinks.forEach(link => { link.href = cvPath + text('', '?lang=zh'); });
     const dark = root.dataset.theme === 'dark';
     label(theme, dark ? text('Switch to light theme','切换至浅色模式') : text('Switch to dark theme','切换至深色模式'));
     theme.setAttribute('aria-pressed', String(dark));

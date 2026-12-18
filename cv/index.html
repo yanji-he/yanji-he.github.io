@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yanji He · Curriculum Vitae</title>
+  <meta name="author" content="Yanji He">
+  <meta name="description" content="Yanji He’s CV, including education, research at Meituan LongCat and publications on AI agents and trustworthy language models.">
+  <link rel="canonical" href="https://yanji-he.github.io/cv/">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../assets/site.css?v=3">
+  <link rel="stylesheet" href="cv.css">
+  <script>
+    const page = document.documentElement;
+    const requested = new URLSearchParams(location.search).get('lang');
+    let preferred = 'en';
+    try {
+      preferred = localStorage.getItem('yh-language');
+      if (localStorage.getItem('yh-theme') === 'dark') page.dataset.theme = 'dark';
+    } catch {}
+    function setLanguage(zh) {
+      page.lang = zh ? 'zh-CN' : 'en';
+      document.title = zh ? '何言基 · 个人简历' : 'Yanji He · Curriculum Vitae';
+    }
+    setLanguage(requested ? requested === 'zh' : preferred === 'zh-CN');
+    page.classList.add('js');
+  </script>
+</head>
+<body>
+  <nav class="tools">
+    <a class="home" href="../"><span aria-hidden="true">←</span> <span class="en">Home</span><span class="zh">返回主页</span></a>
+    <button class="interactive" id="language" type="button"><span class="en" lang="zh-CN">中文</span><span class="zh" lang="en">English</span></button>
+    <a class="download en" href="Yanji-He-CV.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
+    <a class="download zh" href="Yanji-He-CV-zh.pdf" download>下载 PDF <span aria-hidden="true">↓</span></a>
+  </nav>
+  <main class="sheet">
+    <header>
+      <div>
+        <h1><span lang="en">Yanji He</span> <span lang="zh-CN">何言基</span></h1>
+        <p class="en subtitle">PhD student in Data Science and Analytics · HKUST (Guangzhou)</p>
+        <p class="zh subtitle">香港科技大学（广州） · 数据科学与分析学域博士生</p>
+        <div class="contacts">
+          <a href="mailto:yhe720@connect.hkust-gz.edu.cn">yhe720@connect.hkust-gz.edu.cn</a>
+          <a href="https://yanji-he.github.io/">yanji-he.github.io</a>
+          <a href="https://github.com/leonbig">GitHub</a>
+        </div>
+      </div>
+      <img src="../assets/yanji-he.jpg?v=2" alt="Yanji He · 何言基" width="100" height="100">
+    </header>
+    <section>
+      <h2><span class="en">Research interests</span><span class="zh">研究方向</span></h2>
+      <p class="en">I study recursive self-improvement, post-training for long-horizon agents and trustworthy language models. My work spans coding, office workflows, autonomous research and decision-making in changing environments.</p>
+      <p class="zh">研究递归自我改进与自训练、长程智能体后训练和可信大模型，关注代码开发、跨工具办公协作、自主科研，以及智能体如何在动态环境中调整决策。</p>
+    </section>
+    <section>
+      <h2><span class="en">Education</span><span class="zh">教育背景</span></h2>
+      <div class="entry">
+        <div class="row">
+          <h3 class="en">The Hong Kong University of Science and Technology (Guangzhou)</h3>
+          <h3 class="zh">香港科技大学（广州）</h3>
+          <span class="dates"><span class="en">Sep 2023 – Jul 2027 (expected)</span><span class="zh">2023.09 – 2027.07（预计）</span></span>
+        </div>
+        <p class="en">PhD in Data Science and Analytics · Advised by Prof. Wei Wang</p>
+        <p class="zh">数据科学与分析博士研究生 · 导师王炜教授</p>
+      </div>
+      <div class="entry">
+        <div class="row">
+          <h3 class="en">University of Electronic Science and Technology of China</h3>
+          <h3 class="zh">电子科技大学</h3>
+          <span class="dates"><span class="en">Sep 2019 – Jun 2023</span><span class="zh">2019.09 – 2023.06</span></span>
+        </div>
+        <p class="en">Bachelor’s degree in Cyberspace Security</p>
+        <p class="zh">网络空间安全专业 · 学士</p>
+      </div>
+    </section>
+    <section>
+      <h2><span class="en">Research experience</span><span class="zh">科研与实习经历</span></h2>
+      <div class="row">
+        <h3 class="en">Meituan LongCat · Research Intern</h3>
+        <h3 class="zh">美团 LongCat · 大模型算法实习生</h3>
+        <span class="dates"><span class="en">Jun 2026 – Present</span><span class="zh">2026.06 – 至今</span></span>
+      </div>
+      <ul class="projects">
+        <li class="en">Design verifiable coding and office tasks to train agents to work across tools and files.</li>
+        <li class="zh">为代码开发与跨工具办公协作设计可验证的长程任务，用于智能体后训练。</li>
+        <li class="en"><strong>Training Beyond Reach.</strong> Trained agents on their own verified circuit repairs and used improved designs to set harder targets for the next round of self-training.</li>
+        <li class="zh"><strong>Training Beyond Reach</strong> 用经过验证的电路修复方案训练模型，再用改进后的电路生成更难的训练任务。</li>
+        <li class="en"><strong>Interlock.</strong> Tested whether agents carry decisions through to every affected file, such as updating both a project schedule and its budget when resources change.</li>
+        <li class="zh"><strong>Interlock</strong> 检查智能体能否把决策落实到所有相关文件，例如调整资源分配后同步更新项目排期与预算。</li>
+      </ul>
+      <div class="row">
+        <h3 class="en">HKUST (Guangzhou) · Doctoral research</h3>
+        <h3 class="zh">香港科技大学（广州） · 博士研究</h3>
+        <span class="dates"><span class="en">Sep 2023 – Present</span><span class="zh">2023.09 – 至今</span></span>
+      </div>
+      <ul class="projects">
+        <li class="en">Developed <strong>DocFollow</strong> to evaluate instruction following in long documents and <strong>IDEA</strong> to explain model decisions and adjust the influence of individual factors.</li>
+        <li class="zh">构建 <strong>DocFollow</strong> 评测模型在长文本中遵循指令的能力，提出 <strong>IDEA</strong> 解释模型决策并调整各因素的影响。</li>
+        <li class="en"><strong>Hidden Confidence.</strong> Used model representations to identify which judgments meet a statistical error bound and which need human review.</li>
+        <li class="zh"><strong>Hidden Confidence</strong> 利用模型内部表征，区分满足统计误差要求的评分与需要人工复核的评分。</li>
+      </ul>
+    </section>
+    <section>
+      <h2>
+        <span class="en">Publications</span><span class="zh">论文</span>
+        <small><span class="en">* Equal contribution</span><span class="zh">* 共同第一作者</span></small>
+      </h2>
+      <ol class="works">
+        <li>
+          <div class="venue">ICLR 2027</div>
+          <div>
+            <a class="paper-title" href="https://yanji-he.github.io/#reach">Training Beyond Reach: Recursive Self-Improvement with Verifiable Circuit Tasks</a>
+            <div class="authors"><strong>Yanji He</strong>, Mengyao Zhao, Tao Zhong, Hansi Yang, Jiayuan Zhang, Siyang Liu, Weifeng Sun, Long Zhang, Wei Wang</div>
+          </div>
+        </li>
+        <li>
+          <div class="venue">ICLR 2027</div>
+          <div>
+            <a class="paper-title" href="https://arxiv.org/abs/2610.19686">Interlock: From Local Correctness to Task Completion in Long-Horizon Agents</a>
+            <div class="authors">Linji Hao<sup>*</sup>, <strong>Yanji He</strong><sup>*</sup>, Zihan Wang, Hansi Yang, Jiayuan Zhang, Hongyan Hao, Xierui Song, Yan Feng, Han Wu</div>
+          </div>
+        </li>
+        <li>
+          <div class="venue">AAAI 2027</div>
+          <div>
+            <a class="paper-title" href="https://hidden-confidence.github.io/">Hidden Confidence: Certified LLM Judgment via Adaptive Representation Search</a>
+            <div class="authors"><strong>Yanji He</strong>, Tao Zhong, Wei Wang</div>
+          </div>
+        </li>
+        <li>
+          <div class="venue">EMNLP 2026 Main</div>
+          <div>
+            <a class="paper-title" href="https://aclanthology.org/2026.emnlp-main.261/">DocFollow: A Hierarchical Fine-Grained Constraints Following Benchmark in Long Contexts for LLMs</a>
+            <div class="authors"><strong>Yanji He</strong><sup>*</sup>, Zhao Yang<sup>*</sup>, Yuxin Jiang, Yiqian Yang, Jiaheng Wei, Wei Wang</div>
+          </div>
+        </li>
+        <li>
+          <div class="venue">ACL 2026 Findings</div>
+          <div>
+            <a class="paper-title" href="https://aclanthology.org/2026.findings-acl.2004/">IDEA: An Interpretable and Editable Decision-Making Framework for LLMs via Verbal-to-Numeric Calibration</a>
+            <div class="authors"><strong>Yanji He</strong>, Yuxin Jiang, Yiwen Wu, Bo Huang, Jiaheng Wei, Wei Wang</div>
+          </div>
+        </li>
+        <li>
+          <div class="venue">SCIS 2026<small>CCF-A · <span class="en">SCI Q1 TOP</span><span class="zh">SCI 一区 TOP</span></small></div>
+          <div>
+            <a class="paper-title" href="https://doi.org/10.1007/s11432-025-4974-4">Automatic TCAD Calibration Based on Bayesian Optimization for SiC MOSFET</a>
+            <div class="authors">Mengyao Zhao<sup>*</sup>, <strong>Yanji He</strong><sup>*</sup>, Zhenya Wang, Yong Gu, Tianchun Nie, Yu Huang, Runhua Huang, Song Bai, Haining Shi, Wei Wang, Jiaxing Wei, Sheng Li, Yongjia Li, Jie Ma, Siyang Liu, Long Zhang, Weifeng Sun</div>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section>
+      <h2><span class="en">Honors</span><span class="zh">荣誉奖项</span></h2>
+      <div class="row">
+        <span class="en">National Second Prize, China Undergraduate Mathematical Contest in Modeling</span>
+        <span class="zh">全国大学生数学建模竞赛国家二等奖</span>
+        <span class="dates">2022</span>
+      </div>
+      <div class="row">
+        <span class="en">Model Student Scholarship, UESTC · Four consecutive years</span>
+        <span class="zh">电子科技大学标兵学生奖学金，连续四年</span>
+        <span class="dates">2019 – 2023</span>
+      </div>
+    </section>
+  </main>
+  <script>
+    if (location.protocol === 'file:') document.querySelector('.home').href = '../index.html';
+    document.getElementById('language').addEventListener('click', () => {
+      setLanguage(page.lang === 'en');
+      try { localStorage.setItem('yh-language', page.lang); } catch {}
+      const url = new URL(location.href);
+      url.searchParams.set('lang', page.lang === 'zh-CN' ? 'zh' : 'en');
+      history.replaceState(null, '', url);
+    });
+  </script>
+</body>
+</html>
