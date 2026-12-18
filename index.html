@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yanji He · 何言基</title>
-  <meta name="description" content="Yanji He (何言基), PhD student at HKUST (Guangzhou) and research intern at Meituan LongCat. Research on recursive self-improvement, long-horizon agents and reliable evaluation of language models.">
+  <meta name="description" content="Yanji He (何言基), PhD student at HKUST (Guangzhou) and research intern at Meituan LongCat. I study recursive self-improvement, post-training for long-horizon agents and trustworthy language models.">
   <meta name="author" content="Yanji He">
   <link rel="canonical" href="https://yanji-he.github.io/">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Yanji He · 何言基">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://yanji-he.github.io/">
-  <meta property="og:description" content="PhD student at HKUST (Guangzhou). I study how AI agents learn from their own work and how to evaluate their decisions.">
+  <meta property="og:description" content="PhD student at HKUST (Guangzhou). I study recursive self-improvement, post-training for long-horizon agents and trustworthy language models.">
   <meta property="og:image" content="https://yanji-he.github.io/assets/yanji-he.jpg?v=2">
   <meta property="og:image:alt" content="Yanji He beside his research poster">
   <script type="application/ld+json">
@@ -103,13 +103,15 @@
         </div>
         <div class="en" lang="en">
           <p>I'm a PhD student in <a href="https://dsa.hkust-gz.edu.cn/">Data Science and Analytics</a> at <a href="https://www.hkust-gz.edu.cn/">HKUST (Guangzhou)</a>, advised by <a href="https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page/WANG-Wei/weiwcs">Prof. Wei Wang</a>. I'm also a research intern with the <a href="https://longcat.ai/">LongCat</a> team at Meituan.</p>
-          <p>I study <strong>recursive self-improvement</strong> in AI agents. In <a href="#reach">Training Beyond Reach</a>, an agent learns from its own circuit repairs, then designs better circuits that set the targets for its next round of training.</p>
-          <p>I also study how agents <a href="#interlock">follow through on long, multi-step tasks</a> and when we can <a href="#hidden">trust a language model's judgment</a>.</p>
+          <p>I study <strong>recursive self-improvement (RSI)</strong> through <a href="#reach">self-training</a>. Models learn from their own verified solutions and use them to generate harder tasks for the next round.</p>
+          <p>I work on <strong>post-training for long-horizon agents</strong> that <a href="#interlock">coordinate work across tools</a>, write code, conduct research autonomously and adapt their decisions as conditions change.</p>
+          <p>My work on <strong>trustworthy language models</strong> covers <a href="#docfollow">reliable evaluation</a>, <a href="#idea">interpretable decision-making</a> and <a href="#hidden">statistical guarantees for model judgments</a>.</p>
         </div>
         <div class="zh" lang="zh-CN">
           <p>我是何言基，现为<a href="https://www.hkust-gz.edu.cn/">香港科技大学（广州）</a><a href="https://dsa.hkust-gz.edu.cn/">数据科学与分析学域</a>博士生，师从<a href="https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page/WANG-Wei/weiwcs">王炜教授</a>，目前在美团 <a href="https://longcat.ai/">LongCat</a> 团队从事大模型后训练研究。</p>
-          <p>我主要研究智能体的<strong>递归自我改进（RSI）</strong>。在 <a href="#reach">Training Beyond Reach</a> 中，智能体先从自己的电路修复经验中学习，再设计出性能更好的电路。新电路达到的指标，成为下一轮训练的目标。</p>
-          <p>我也研究智能体如何<a href="#interlock">完成长程任务</a>，以及<a href="#hidden">如何评估大模型评分的可靠性</a>。</p>
+          <p>我研究<strong>递归自我改进（RSI）</strong>。在<a href="#reach">递归自训练</a>中，模型从自己生成的正确解法中学习，并据此为下一轮训练构造更难的任务。</p>
+          <p>在<strong>长程智能体后训练</strong>方面，我关注<a href="#interlock">跨工具办公协作</a>、代码开发和自主科研，以及智能体如何随环境变化调整决策。</p>
+          <p>我还关注<strong>可信大模型</strong>，研究如何<a href="#docfollow">可靠地评测模型</a>、<a href="#idea">解释模型的决策</a>，并为<a href="#hidden">模型的判断提供统计保证</a>。</p>
         </div>
       </div>
     </section>
@@ -120,8 +122,11 @@
           <span class="en"><a href="#reach">Training Beyond Reach</a> and <a href="#interlock">Interlock</a> were accepted at <strong>ICLR 2027</strong>.</span>
           <span class="zh"><a href="#reach">Training Beyond Reach</a> 和 <a href="#interlock">Interlock</a> 获 <strong>ICLR 2027</strong> 录用。</span></li>
         <li><time datetime="2026-12"><span class="en">Dec 2026</span><span class="zh">2026 年 12 月</span></time>
-          <span class="en">The extended version of <a href="#hidden">Hidden Confidence</a> (<strong>AAAI 2027</strong>) is now on <a href="https://arxiv.org/abs/2612.24822">arXiv</a>.</span>
-          <span class="zh"><a href="#hidden">Hidden Confidence</a>（<strong>AAAI 2027</strong>）扩展版已在 <a href="https://arxiv.org/abs/2612.24822">arXiv</a> 上公开。</span></li>
+          <span class="en">The extended version of <a href="#hidden">Hidden Confidence</a> is now on <a href="https://arxiv.org/abs/2612.24822">arXiv</a>.</span>
+          <span class="zh"><a href="#hidden">Hidden Confidence</a> 扩展版已在 <a href="https://arxiv.org/abs/2612.24822">arXiv</a> 上公开。</span></li>
+        <li><time datetime="2026-11"><span class="en">Nov 2026</span><span class="zh">2026 年 11 月</span></time>
+          <span class="en"><a href="#hidden">Hidden Confidence</a> was accepted at <strong>AAAI 2027</strong>.</span>
+          <span class="zh"><a href="#hidden">Hidden Confidence</a> 获 <strong>AAAI 2027</strong> 录用。</span></li>
         <li><time datetime="2026-10"><span class="en">Oct 2026</span><span class="zh">2026 年 10 月</span></time>
           <span class="en">Our benchmark <a href="#docfollow">DocFollow</a> appeared in the main proceedings of <strong>EMNLP 2026</strong>.</span>
           <span class="zh">长文本指令遵循评测 <a href="#docfollow">DocFollow</a> 发表在 <strong>EMNLP 2026 主会</strong>。</span></li>
