@@ -103,6 +103,10 @@
   });
   // Make in-page links and browser history work even after filtering.
   function reveal(hash) {
+    if (hash === '#research' && papers.some(paper => paper.hidden)) {
+      filter('all');
+      return;
+    }
     const paper = papers.find(p => '#'+p.id === hash);
     if (paper?.hidden) {
       filter('all');
@@ -110,7 +114,9 @@
     }
   }
   document.querySelectorAll('a[href^="#"]').forEach(link =>
-    link.addEventListener('click',() => reveal(link.hash)));
+    link.addEventListener('click', event => {
+      if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) reveal(link.hash);
+    }));
   addEventListener('hashchange', () => {
     reveal(location.hash);
     schedule();
@@ -171,7 +177,12 @@
   document.querySelectorAll('[data-email]').forEach(control => control.addEventListener('click',showEmail));
   get('#copy-bio').addEventListener('click', () => {
     const bio = get('.biography '+text('.en','.zh'));
-    copy([...bio.querySelectorAll('p')].map(p=>p.textContent).join('\n\n'),text('Bio','个人简介'));
+    const paragraphs = [...bio.querySelectorAll('p')].map(p => p.textContent);
+    paragraphs.push(text(
+      'I study recursive self-improvement, post-training for long-horizon agents, trustworthy language models and AI for power semiconductor design.',
+      '我的研究方向包括递归自我改进、长程智能体后训练、可信大语言模型和 AI 辅助功率半导体器件设计。'
+    ));
+    copy(paragraphs.join('\n\n'),text('Bio','个人简介'));
   });
 
   const records = {

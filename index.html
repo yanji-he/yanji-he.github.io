@@ -40,8 +40,8 @@
     } catch {}
     root.classList.add('js');
   </script>
-  <link rel="stylesheet" href="assets/site.css?v=5">
-  <script defer src="assets/site.js?v=7"></script>
+  <link rel="stylesheet" href="assets/site.css?v=6">
+  <script defer src="assets/site.js?v=8"></script>
   <script defer src="assets/ocean.js"></script>
 </head>
 <body>
@@ -72,8 +72,9 @@
     <nav class="glass-nav" aria-label="Navigation">
       <span class="glass-nav-indicator" aria-hidden="true"></span>
       <a href="#about" aria-current="location"><span class="en">About</span><span class="zh">简介</span></a>
+      <a href="#interests"><span class="en">Research</span><span class="zh">研究</span></a>
       <a href="#news"><span class="en">News</span><span class="zh">动态</span></a>
-      <a href="#research"><span class="en">Research</span><span class="zh">论文</span></a>
+      <a href="#research"><span class="en">Papers</span><span class="zh">论文</span></a>
       <a href="#experience"><span class="en">Experience</span><span class="zh">经历</span></a>
       <a href="#honors"><span class="en">Honors</span><span class="zh">荣誉</span></a>
       <a href="#service"><span class="en">Service</span><span class="zh">服务</span></a>
@@ -112,22 +113,48 @@
         <div class="en" lang="en">
           <p>I'm a PhD student in <a href="https://dsa.hkust-gz.edu.cn/">Data Science and Analytics</a> at <a href="https://www.hkust-gz.edu.cn/">The Hong Kong University of Science and Technology (Guangzhou)</a> (HKUST(GZ)). My advisors are <a href="https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page/WANG-Wei/weiwcs">Prof. Wei Wang</a> and <a href="https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page?id=498">Prof. Jiaheng Wei</a>. I'm also a research intern with the <a href="https://longcat.ai/">LongCat</a> team at Meituan.</p>
           <p>In 2023, I earned my bachelor’s degree in Cyberspace Security from the School of Computer Science and Engineering at the <a href="https://en.uestc.edu.cn/">University of Electronic Science and Technology of China</a> (UESTC).</p>
-          <p>I study <strong>recursive self-improvement (RSI)</strong> through <a href="#reach">self-training</a>. Models learn from their own verified solutions and use them to generate harder tasks for the next round.</p>
-          <p>I work on <strong>post-training for long-horizon agents</strong> that <a href="#interlock">coordinate work across tools</a>, write code, conduct research autonomously and adapt their decisions as conditions change.</p>
-          <p>My work on <strong>trustworthy language models</strong> covers <a href="#docfollow">reliable evaluation</a>, <a href="#idea">interpretable decision-making</a> and <a href="#hidden">statistical guarantees for model judgments</a>.</p>
         </div>
         <div class="zh" lang="zh-CN">
           <p>我是何言基，现为<a href="https://www.hkust-gz.edu.cn/">香港科技大学（广州）</a><a href="https://dsa.hkust-gz.edu.cn/">数据科学与分析学域</a>博士生，师从<a href="https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page/WANG-Wei/weiwcs">王炜教授</a>和<a href="https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page?id=498">魏嘉珩助理教授</a>。我目前在美团 <a href="https://longcat.ai/">LongCat</a> 团队从事大模型后训练研究。</p>
           <p>我于 2023 年毕业于<a href="https://www.uestc.edu.cn/">电子科技大学</a>计算机科学与工程学院，获网络空间安全专业学士学位。</p>
-          <p>我研究<strong>递归自我改进（RSI）</strong>。在<a href="#reach">递归自训练</a>中，模型从自己生成的正确解法中学习，并据此为下一轮训练构造更难的任务。</p>
-          <p>在<strong>长程智能体后训练</strong>方面，我关注<a href="#interlock">跨工具办公协作</a>、代码开发和自主科研，以及智能体如何随环境变化调整决策。</p>
-          <p>我还关注<strong>可信大模型</strong>，研究如何<a href="#docfollow">可靠地评测模型</a>、<a href="#idea">解释模型的决策</a>，并为<a href="#hidden">模型的判断提供统计保证</a>。</p>
         </div>
         <p class="availability">
           <span class="en">I expect to complete my PhD in July 2027 and am looking for my next role. Feel free to <a href="cv/" data-email aria-haspopup="dialog">get in touch</a> about job opportunities or research collaborations.</span>
           <span class="zh">我预计于 2027 年 7 月博士毕业，正在寻找工作机会。欢迎<a href="cv/" data-email aria-haspopup="dialog">联系我</a>交流岗位信息或探讨科研合作。</span>
         </p>
       </div>
+    </section>
+    <section id="interests" aria-labelledby="interests-title">
+      <div class="section-heading">
+        <h2 id="interests-title"><span class="en">Research Interests</span><span class="zh">研究方向</span></h2>
+        <a class="all-papers" href="#research"><span class="en">All publications</span><span class="zh">全部论文</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+      </div>
+      <ul class="topics">
+        <li>
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8.2 8.2 0 0 0-14-4L3 9m0-5v5h5M4 14a8.2 8.2 0 0 0 14 4l3-3m0 5v-5h-5"/><path d="M9 13.5 12 10l3 3.5"/></svg>
+            <span class="en">Recursive self-improvement (RSI)</span><span class="zh">递归自我改进（RSI）</span></h3>
+          <p class="en">I study how agents learn from their own successes and failures. They use <a href="#reach" title="Training Beyond Reach">verified circuit repairs</a> to create harder tasks for the next training round.</p>
+          <p class="zh">智能体从自己的解法中学习，再用<a href="#reach" title="Training Beyond Reach">通过验证的电路</a>为下一轮自训练构造更难的任务。</p>
+        </li>
+        <li>
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 6H17a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h9.5"/></svg>
+            <span class="en">Post-training for long-horizon agents</span><span class="zh">长程智能体后训练</span></h3>
+          <p class="en">I train agents to <a href="#interlock" title="Interlock">coordinate edits across files</a>, write code, run experiments independently and adjust their plans as conditions change.</p>
+          <p class="zh">我训练智能体<a href="#interlock" title="Interlock">协同编辑多份文档</a>、编写代码、自主开展实验，并随环境变化调整决策。</p>
+        </li>
+        <li>
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 3v6c0 5-3.8 9-8 11-4.2-2-8-6-8-11V5zM8.5 11.5l2.5 2.6 5-5.2"/></svg>
+            <span class="en">Trustworthy language models</span><span class="zh">可信大语言模型</span></h3>
+          <p class="en">I evaluate <a href="#docfollow" title="DocFollow">instruction following</a> in long documents, make <a href="#idea" title="IDEA">decisions interpretable</a>, <a href="#hidden" title="Hidden Confidence">bound scoring errors</a> and use <a href="#cascadefilter" title="CascadeFilter">model cascades</a> to lower the cost of semantic filtering.</p>
+          <p class="zh">我评测<a href="#docfollow" title="DocFollow">长文指令遵循能力</a>，研究<a href="#idea" title="IDEA">可解释决策</a>，为<a href="#hidden" title="Hidden Confidence">模型评分</a>提供统计保证，并用<a href="#cascadefilter" title="CascadeFilter">模型级联</a>降低语义过滤成本。</p>
+        </li>
+        <li>
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M8 15c6 0 3-6 8-6"/></svg>
+            <span class="en">AI for power semiconductor design</span><span class="zh">AI 辅助功率半导体器件设计</span></h3>
+          <p class="en">I use Bayesian optimization to <a href="#tcad" title="Automatic TCAD Calibration Based on Bayesian Optimization for SiC MOSFET">calibrate TCAD models</a> against measurements and search for better device designs with fewer simulations.</p>
+          <p class="zh">我用贝叶斯优化<a href="#tcad" title="Automatic TCAD Calibration Based on Bayesian Optimization for SiC MOSFET">自动校准器件仿真模型</a>，研究如何用更少的仿真找到更优的器件设计。</p>
+        </li>
+      </ul>
     </section>
     <section id="news" aria-labelledby="news-title">
       <h2 id="news-title"><span class="en">News</span><span class="zh">近期动态</span></h2>
