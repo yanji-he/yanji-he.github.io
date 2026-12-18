@@ -82,11 +82,15 @@ section {min-width:0}
 .portrait-frame>img {width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .portrait-frame::after {content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #1c375411;border-radius:inherit}
 .portrait-dock {position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:space-evenly;padding:2px 6px;gap:6px;border-radius:40px;background:#14293d9e;box-shadow:0 2px 8px #132a3b21,inset 0 0 0 1px #ffffff57;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.portrait-dock a {color:white;display:grid;place-items:center;width:39px;height:39px;border-radius:50%;transition:background .2s,transform .25s var(--ease)}
-.portrait-dock a:is(:hover,:focus-visible) {background:#ffffff38;transform:translateY(-2px);outline-color:white}
+.portrait-dock :is(a,button) {color:white;display:grid;place-items:center;width:39px;height:39px;border-radius:50%;transition:background .2s,transform .25s var(--ease)}
+.portrait-dock :is(a,button):is(:hover,:focus-visible) {background:#ffffff38;transform:translateY(-2px);outline-color:white}
 .portrait-dock svg:not(.symbols) {width:20px;height:20px}
-.profile-meta {display:flex;gap:2px;justify-content:center;align-items:center;margin-top:10px;font-size:13.5px;line-height:1.4;overflow-wrap:anywhere;text-align:center}
-.profile-meta a {color:var(--secondary)}
+.cv-links {display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:12px auto 0;max-width:255px}
+.cv-links a {display:inline-flex;flex:1;justify-content:center;align-items:center;gap:5px;min-height:36px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;font-weight:530;font-size:14px;white-space:nowrap;text-decoration:none;background:var(--glass)}
+.cv-links a:hover {background:var(--surface);border-color:var(--accent)}
+.cv-page {max-width:420px;text-align:center;margin:15vh auto;padding:24px}
+.cv-page h1 {justify-content:center;font-size:34px}
+.cv-page .cv-links {margin:24px auto}
 .icon-button {display:inline-grid;place-items:center;width:27px;height:27px;border-radius:7px;color:var(--muted);flex:none}
 .icon-button:hover {color:var(--ink);background:var(--surface)}
 .biography {min-width:0}
@@ -105,8 +109,6 @@ html[lang="zh-CN"] .biography p {text-wrap:pretty}
 :root[data-theme="dark"] .availability {color:#ff9299}
 .availability a {color:inherit;text-decoration-color:currentColor}
 .availability a:hover {text-decoration-thickness:2px}
-.availability .view-cv {white-space:nowrap;margin-left:.3em;font-weight:600;text-decoration:none;color:var(--accent)}
-.availability .view-cv:hover {text-decoration:underline}
 html[lang="zh-CN"] .availability {font-size:16px;line-height:1.85}
 h2 {font-size:30px;letter-spacing:-.032em;font-weight:490;line-height:1.3}
 h2 .zh {font-size:25px;letter-spacing:.015em;font-weight:560}
@@ -146,7 +148,10 @@ h3 {font-size:17.5px;line-height:1.38;letter-spacing:-.016em}
 .experience-list p {margin-top:4px;font-size:15px}
 .period {white-space:nowrap}
 .contact {text-align:center;margin-top:68px}
-.contact a {display:inline-block;margin-top:9px;font-size:17px}
+.contact :is(a,button) {display:inline-flex;align-items:center;gap:6px;margin-top:9px;font-size:17px;color:var(--accent)}
+.contact button:hover {text-decoration:underline;text-underline-offset:4px}
+dialog:has(.email-address) {max-width:min(396px,94vw)}
+.email-address {display:block;overflow-wrap:anywhere;margin-bottom:18px;user-select:all}
 .skyline {display:block;width:100%;height:clamp(172px,20vw,460px);object-fit:cover;object-position:center bottom;pointer-events:none}
 .credits {background:#163a53;color:#e3eff7;font-size:14px;display:flex;align-items:baseline;justify-content:space-between;padding:18px max(28px, (100vw - var(--column))/2) 28px;gap:12px}
 .credits a {color:white;text-decoration-color:#9bbed1}
@@ -169,7 +174,8 @@ body:has(dialog[open]) {overflow:hidden}
  #academic-content {padding-top:95px;width:calc(100% - 42px)}
  .biography p {font-size:16px}
  .profile {gap:5%;grid-template-columns:31% minmax(0,1fr)}
- .profile-meta {font-size:12px;flex-wrap:wrap}
+ .cv-links {gap:5px}
+ .cv-links a {font-size:13px;padding-inline:5px;gap:3px}
  .experience-list li {grid-template-columns:52px 1fr;gap:4px 12px}
  .experience-list img {grid-row:span 2}
  .period {grid-column:2}
@@ -190,9 +196,9 @@ body:has(dialog[open]) {overflow:hidden}
  .profile aside {width:min(100%,270px)}
  .portrait-frame {margin:auto;width:218px}
  .portrait-dock {bottom:9px;padding:1px 5px;gap:2px}
- .portrait-dock a {width:37px;height:36px}
+ .portrait-dock :is(a,button) {width:37px;height:36px}
  .portrait-dock svg:not(.symbols) {width:18px;height:18px}
- .profile-meta {margin-top:6px;font-size:13px}
+ .profile .cv-links {max-width:218px;margin-top:9px}
  .profile-names {justify-content:center}
  h1 {font-size:34px;gap:12px}
  .profile-names button {margin-bottom:2px}
@@ -219,7 +225,7 @@ body:has(dialog[open]) {overflow:hidden}
  .period {font-size:11.5px}
  .credits {align-items:center;flex-direction:column;text-align:center;font-size:13px;gap:4px;padding:16px 16px 25px}
  .contact {margin-top:44px}
- .contact a {font-size:15px}
+ .contact :is(a,button) {font-size:15px}
  .dialog-body pre {font-size:12px;padding:10px}
  dialog {padding:12px}
  .dialog-head h3 {font-size:15px}
@@ -249,7 +255,7 @@ body:has(dialog[open]) {overflow:hidden}
  .glass-header,.reading-progress,.interactive,.portrait-dock,.contact,.skyline,.credits,#backToTop,.zoom-figure {display:none!important}
  #academic-content {padding:0;width:100%}
  .profile {grid-template-columns:22% 1fr}
- .profile-meta {font-size:9px}
+ .cv-links a {font-size:10px}
  #publications article {display:block!important;break-inside:avoid}
  .experience-list li,h2 {break-inside:avoid}
 }

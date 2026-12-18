@@ -39,8 +39,8 @@
     } catch {}
     root.classList.add('js');
   </script>
-  <link rel="stylesheet" href="assets/site.css?v=3">
-  <script defer src="assets/site.js?v=4"></script>
+  <link rel="stylesheet" href="assets/site.css?v=4">
+  <script defer src="assets/site.js?v=5"></script>
   <script defer src="assets/ocean.js"></script>
 </head>
 <body>
@@ -71,7 +71,8 @@
       <a href="#news"><span class="en">News</span><span class="zh">动态</span></a>
       <a href="#research"><span class="en">Research</span><span class="zh">论文</span></a>
       <a href="#experience"><span class="en">Experience</span><span class="zh">经历</span></a>
-      <a class="cv-nav" href="cv/何言基_简历_2026.pdf"><span class="en">CV</span><span class="zh">简历</span></a>
+      <a class="cv-nav en" href="cv/Yanji_He_CV_EN.pdf" hreflang="en" type="application/pdf" rel="nofollow">CV</a>
+      <a class="cv-nav zh" href="cv/何言基_简历_2026.pdf" hreflang="zh-CN" type="application/pdf" rel="nofollow">简历</a>
     </nav>
     <div class="preferences interactive">
       <button class="language-toggle" type="button"><span lang="zh-CN" class="en">中文</span><span lang="en" class="zh">EN</span></button>
@@ -87,14 +88,14 @@
         <div class="portrait-frame">
           <img src="assets/yanji-he.jpg?v=2" width="944" height="944" fetchpriority="high" alt="Yanji He · 何言基">
           <nav class="portrait-dock" aria-label="Contact">
-            <a href="mailto:yhe720@connect.hkust-gz.edu.cn" aria-label="Email" title="Email"><svg aria-hidden="true"><use href="#mail"/></svg></a>
+            <button type="button" class="interactive" data-email aria-label="Show email" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#mail"/></svg></button>
             <a href="https://github.com/leonbig" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" class="solid"><use href="#resource-code"/></svg></a>
             <a href="https://aclanthology.org/people/yanji-he/" aria-label="ACL Anthology" title="ACL Anthology"><svg aria-hidden="true"><use href="#scholar"/></svg></a>
           </nav>
         </div>
-        <div class="profile-meta">
-          <a href="mailto:yhe720@connect.hkust-gz.edu.cn">yhe720@connect.hkust-gz.edu.cn</a>
-          <button class="interactive icon-button" id="copy-mail" type="button" aria-label="Copy email"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+        <div class="cv-links">
+          <a href="cv/Yanji_He_CV_EN.pdf" lang="en" hreflang="en" type="application/pdf" rel="nofollow"><svg aria-hidden="true"><use href="#resource-paper"/></svg>English CV</a>
+          <a href="cv/何言基_简历_2026.pdf" lang="zh-CN" hreflang="zh-CN" type="application/pdf" rel="nofollow"><svg aria-hidden="true"><use href="#resource-paper"/></svg>中文简历</a>
         </div>
       </aside>
       <div class="biography">
@@ -115,9 +116,8 @@
           <p>我还关注<strong>可信大模型</strong>，研究如何<a href="#docfollow">可靠地评测模型</a>、<a href="#idea">解释模型的决策</a>，并为<a href="#hidden">模型的判断提供统计保证</a>。</p>
         </div>
         <p class="availability">
-          <span class="en">I expect to complete my PhD in July 2027 and am looking for my next role. Feel free to <a href="mailto:yhe720@connect.hkust-gz.edu.cn">get in touch</a> about job opportunities or research collaborations.</span>
-          <span class="zh">我预计于 2027 年 7 月博士毕业，正在寻找工作机会。欢迎<a href="mailto:yhe720@connect.hkust-gz.edu.cn">联系我</a>交流岗位信息或探讨科研合作。</span>
-          <a class="view-cv" href="cv/何言基_简历_2026.pdf"><span class="en">View CV (Chinese PDF)</span><span class="zh">查看简历（PDF）</span> <span aria-hidden="true">→</span></a>
+          <span class="en">I expect to complete my PhD in July 2027 and am looking for my next role. Feel free to <a href="cv/" data-email aria-haspopup="dialog">get in touch</a> about job opportunities or research collaborations.</span>
+          <span class="zh">我预计于 2027 年 7 月博士毕业，正在寻找工作机会。欢迎<a href="cv/" data-email aria-haspopup="dialog">联系我</a>交流岗位信息或探讨科研合作。</span>
         </p>
       </div>
     </section>
@@ -260,6 +260,24 @@
             <p class="zh">通过贝叶斯优化选择下一组仿真参数，用更少的仿真次数使碳化硅器件的电流–电压曲线贴近实测结果。</p>
           </div>
         </article>
+
+        <article id="cascadefilter" data-tags="trust" data-year="2026">
+          <a class="zoom-figure" href="assets/figures/cascadefilter.png" aria-label="Enlarge figure · CascadeFilter">
+            <img src="assets/figures/cascadefilter.webp" loading="lazy" alt="CascadeFilter routes documents from selected passages to full text and then to a larger model when needed.">
+            <span><svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+          <div class="paper">
+            <h3><span lang="en">CascadeFilter: Cost-Efficient Semantic Filtering with Joint Threshold Selection</span> <span class="venue-badge">arXiv 2026</span></h3>
+            <div class="publication-authors"><strong>Yanji He</strong>, Tao Zhong, Hongyang Chen, Xiaobo Zhang, Mingyu Yang, Wei Wang</div>
+            <div class="resources">
+              <a href="https://arxiv.org/abs/2611.08367"><svg aria-hidden="true"><use href="#resource-paper"/></svg>arXiv</a>
+              <a href="https://arxiv.org/pdf/2611.08367"><svg aria-hidden="true"><use href="#resource-paper"/></svg>PDF</a>
+              <button type="button" class="cite interactive" aria-label="BibTeX · CascadeFilter"><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
+            </div>
+            <p class="en">A small model checks relevant passages, then reads the full document if needed. CascadeFilter jointly selects two confidence thresholds to reduce calls to a larger model while limiting how often the two disagree.</p>
+            <p class="zh">小模型先读相关段落，必要时再读全文，仍难判断时才调用大模型。CascadeFilter 联合调整两个置信度阈值，在减少调用成本的同时，控制两个模型的判断分歧率。</p>
+          </div>
+        </article>
       </div>
     </section>
     <section id="experience" aria-labelledby="experience-title">
@@ -305,7 +323,8 @@
   <footer>
     <div class="contact">
       <h2><span class="en">Get in touch</span><span class="zh">联系我</span></h2>
-      <a href="mailto:yhe720@connect.hkust-gz.edu.cn">yhe720@connect.hkust-gz.edu.cn</a>
+      <button type="button" class="interactive" data-email aria-haspopup="dialog"><svg aria-hidden="true"><use href="#mail"/></svg> <span class="en">Show email</span><span class="zh">查看邮箱</span></button>
+      <noscript><a href="cv/">Contact details in my CV · 在简历中查看联系方式</a></noscript>
     </div>
     <img src="assets/guangzhou.svg" class="skyline" alt="" loading="lazy">
     <div class="credits">

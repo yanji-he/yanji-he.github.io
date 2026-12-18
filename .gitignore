@@ -5,6 +5,7 @@ Thumbs.db
 *.tex
 *.pdf
 !/cv/何言基_简历_2026.pdf
+!/cv/Yanji_He_CV_EN.pdf
 .env*
 node_modules/
 .vscode/

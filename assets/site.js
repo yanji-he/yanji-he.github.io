@@ -49,7 +49,7 @@
     label(theme, dark ? text('Switch to light theme','切换至浅色模式') : text('Switch to dark theme','切换至深色模式'));
     theme.setAttribute('aria-pressed', String(dark));
     label(language,text('Switch to Chinese','切换至英文'));
-    label(get('#copy-mail'),text('Copy email address','复制邮箱地址'));
+    label(get('.portrait-dock [data-email]'),text('Show email','查看邮箱'));
     label(get('#copy-bio'),text('Copy short bio','复制个人简介'));
     label(get('#close-dialog'),text('Close','关闭'));
     label(top,text('Back to top','回到顶部'));
@@ -109,10 +109,11 @@
   function openDialog(title, ...nodes) {
     get('#details-title').textContent = title;
     panel.replaceChildren(...nodes);
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
   }
   get('#close-dialog').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => panel.replaceChildren());
   dialog.addEventListener('click',event => {
     const r=dialog.getBoundingClientRect();
     if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
@@ -141,7 +142,23 @@
       sel.addRange(range);
     }
   }
-  get('#copy-mail').addEventListener('click', () => copy(get('.profile-meta a').textContent,text('Email address','邮箱地址')));
+  // Only assemble the address on request. Static scrapers see no email or mail link.
+  function showEmail(event) {
+    event.preventDefault();
+    const address = ['eWhlNzIw','Y29ubmVjdC5oa3VzdC1nei5lZHUuY24='].map(part => atob(part)).join('@');
+    const link = document.createElement('a');
+    link.className = 'email-address';
+    link.href = 'mailto:' + address;
+    link.textContent = address;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'copy-text';
+    const label = text('Copy email address','复制邮箱地址');
+    button.textContent = label;
+    button.addEventListener('click', () => copy(address,label,button));
+    openDialog(text('Email Yanji He','联系何言基'),link,button);
+  }
+  document.querySelectorAll('[data-email]').forEach(control => control.addEventListener('click',showEmail));
   get('#copy-bio').addEventListener('click', () => {
     const bio = get('.biography '+text('.en','.zh'));
     copy([...bio.querySelectorAll('p')].map(p=>p.textContent).join('\n\n'),text('Bio','个人简介'));
@@ -153,7 +170,8 @@
     hidden: {key:'he2027hidden'},
     docfollow: {key:'he2026docfollow', pages:'5914--5949', doi:'10.18653/2026.emnlp-main.261'},
     idea: {key:'he2026idea', pages:'40312--40332', doi:'10.18653/v1/2026.findings-acl.2004'},
-    tcad: {key:'zhao2026tcad', volume:'69',number:'12',pages:'229405',doi:'10.1007/s11432-025-4974-4'}
+    tcad: {key:'zhao2026tcad', volume:'69',number:'12',pages:'229405',doi:'10.1007/s11432-025-4974-4'},
+    cascadefilter: {key:'he2026cascadefilter',eprint:'2611.08367',archivePrefix:'arXiv',primaryClass:'cs.DB',url:'https://arxiv.org/abs/2611.08367'}
   };
   function bibtex(paper) {
     const { key, ...extra } = records[paper.id];
@@ -163,9 +181,11 @@
       const names = name.split(' ');
       return names.pop()+', '+names.join(' ');
     }).join(' and ');
-    const fields = {title:'{'+title+'}',author,[journal ? 'journal' : 'booktitle']:paper.dataset.book,year:paper.dataset.year,...extra};
+    const venue = paper.dataset.book ? {[journal ? 'journal' : 'booktitle']:paper.dataset.book} : {};
+    const fields = {title:'{'+title+'}',author,...venue,year:paper.dataset.year,...extra};
     const lines = Object.entries(fields).map(([k,v])=>'  '+k+' = {'+v+'}');
-    return (journal ? '@article{' : '@inproceedings{') + key + ',\n' + lines.join(',\n') + '\n}';
+    const type = extra.eprint ? 'misc' : journal ? 'article' : 'inproceedings';
+    return '@' + type + '{' + key + ',\n' + lines.join(',\n') + '\n}';
   }
   papers.forEach(paper => {
     const figure = paper.querySelector('.zoom-figure');
