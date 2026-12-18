@@ -171,6 +171,7 @@
     docfollow: {key:'he2026docfollow', pages:'5914--5949', doi:'10.18653/2026.emnlp-main.261'},
     idea: {key:'he2026idea', pages:'40312--40332', doi:'10.18653/v1/2026.findings-acl.2004'},
     tcad: {key:'zhao2026tcad', volume:'69',number:'12',pages:'229405',doi:'10.1007/s11432-025-4974-4'},
+    'lm-mixup': {key:'deng2026lmmixup',url:'https://proceedings.colm.cc/paper_files/paper/2026/hash/79f3df7c69042580c3a90b745777e5cd-Abstract-Conference.html'},
     cascadefilter: {key:'he2026cascadefilter',eprint:'2611.08367',archivePrefix:'arXiv',primaryClass:'cs.DB',url:'https://arxiv.org/abs/2611.08367'}
   };
   function bibtex(paper) {

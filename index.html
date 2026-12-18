@@ -40,7 +40,7 @@
     root.classList.add('js');
   </script>
   <link rel="stylesheet" href="assets/site.css?v=4">
-  <script defer src="assets/site.js?v=5"></script>
+  <script defer src="assets/site.js?v=6"></script>
   <script defer src="assets/ocean.js"></script>
 </head>
 <body>
@@ -154,6 +154,7 @@
         <button type="button" data-filter="agents" aria-pressed="false"><span class="en">Agents</span><span class="zh">智能体</span></button>
         <button type="button" data-filter="trust" aria-pressed="false"><span class="en">Trustworthy LLMs</span><span class="zh">可信大模型</span></button>
         <button type="button" data-filter="science" aria-pressed="false"><span class="en">AI for Science</span><span class="zh">AI 科研</span></button>
+        <button type="button" data-filter="augmentation" aria-pressed="false"><span class="en">Data Augmentation</span><span class="zh">数据增强</span></button>
       </div>
       <div id="publications">
         <article id="reach" data-tags="agents science" data-book="International Conference on Learning Representations" data-year="2027">
@@ -208,6 +209,24 @@
           </div>
         </article>
 
+        <article id="cascadefilter" data-tags="trust" data-year="2026">
+          <a class="zoom-figure" href="assets/figures/cascadefilter.png" aria-label="Enlarge figure · CascadeFilter">
+            <img src="assets/figures/cascadefilter.webp" loading="lazy" alt="CascadeFilter routes documents from selected passages to full text and then to a larger model when needed.">
+            <span><svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+          <div class="paper">
+            <h3><span lang="en">CascadeFilter: Cost-Efficient Semantic Filtering with Joint Threshold Selection</span> <span class="venue-badge">arXiv 2026</span></h3>
+            <div class="publication-authors"><strong>Yanji He</strong>, Tao Zhong, Hongyang Chen, Xiaobo Zhang, Mingyu Yang, Wei Wang</div>
+            <div class="resources">
+              <a href="https://arxiv.org/abs/2611.08367"><svg aria-hidden="true"><use href="#resource-paper"/></svg>arXiv</a>
+              <a href="https://arxiv.org/pdf/2611.08367"><svg aria-hidden="true"><use href="#resource-paper"/></svg>PDF</a>
+              <button type="button" class="cite interactive" aria-label="BibTeX · CascadeFilter"><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
+            </div>
+            <p class="en">A small model checks relevant passages, then reads the full document if needed. CascadeFilter jointly selects two confidence thresholds to reduce calls to a larger model while limiting how often the two disagree.</p>
+            <p class="zh">小模型先读相关段落，必要时再读全文，仍难判断时才调用大模型。CascadeFilter 联合调整两个置信度阈值，在减少调用成本的同时，控制两个模型的判断分歧率。</p>
+          </div>
+        </article>
+
         <article id="docfollow" data-tags="trust" data-book="Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing" data-year="2026">
           <a class="zoom-figure" href="assets/figures/docfollow.png" aria-label="Enlarge figure · DocFollow">
             <img src="assets/figures/docfollow.webp" loading="lazy" alt="DocFollow combines topic changes with four levels of rewriting constraints.">
@@ -223,24 +242,6 @@
             </div>
             <p class="en">DocFollow tests whether a model can rewrite a long document while preserving details such as which entities are related and how.</p>
             <p class="zh">DocFollow 评测模型改写长文时能否满足细粒度要求，例如保留原文中人物、机构等实体之间的关系。</p>
-          </div>
-        </article>
-
-        <article id="idea" data-tags="trust" data-book="Findings of the Association for Computational Linguistics: ACL 2026" data-year="2026">
-          <a class="zoom-figure" href="assets/figures/idea.png" aria-label="Enlarge figure · IDEA">
-            <img src="assets/figures/idea.webp" loading="lazy" alt="An example of inspecting and editing the factors behind a decision in IDEA.">
-            <span><svg aria-hidden="true"><use href="#expand"/></svg></span>
-          </a>
-          <div class="paper">
-            <h3><span lang="en">IDEA: An Interpretable and Editable Decision-Making Framework for LLMs via Verbal-to-Numeric Calibration</span> <span class="venue-badge">ACL 2026 Findings</span></h3>
-            <div class="publication-authors"><strong>Yanji He</strong>, Yuxin Jiang, Yiwen Wu, Bo Huang, Jiaheng Wei, Wei Wang</div>
-            <div class="resources">
-              <a href="https://aclanthology.org/2026.findings-acl.2004/"><svg aria-hidden="true" class="solid"><use href="#resource-paper"/></svg><span class="en">Paper</span><span class="zh">论文</span></a>
-              <a href="https://arxiv.org/abs/2604.12573"><svg aria-hidden="true" class="solid"><use href="#resource-paper"/></svg>arXiv</a>
-              <button type="button" class="cite interactive" aria-label="BibTeX · IDEA"><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
-            </div>
-            <p class="en">IDEA turns a language model’s verbal judgments into calibrated probabilities. People can inspect the factors behind a decision and change their influence.</p>
-            <p class="zh">IDEA 将语言模型的文字判断转化为经过校准的概率，让人能够检查决策依据，并调整各因素的影响。</p>
           </div>
         </article>
 
@@ -261,21 +262,40 @@
           </div>
         </article>
 
-        <article id="cascadefilter" data-tags="trust" data-year="2026">
-          <a class="zoom-figure" href="assets/figures/cascadefilter.png" aria-label="Enlarge figure · CascadeFilter">
-            <img src="assets/figures/cascadefilter.webp" loading="lazy" alt="CascadeFilter routes documents from selected passages to full text and then to a larger model when needed.">
+        <article id="lm-mixup" data-tags="augmentation" data-book="Third Conference on Language Modeling" data-year="2026">
+          <a class="zoom-figure" href="assets/figures/lm-mixup.png" aria-label="Enlarge figure · LM-mixup">
+            <img src="assets/figures/lm-mixup.webp" loading="lazy" alt="LM-Mixup trains on MIXTURE, then uses rewards for quality, semantic alignment and format compliance.">
             <span><svg aria-hidden="true"><use href="#expand"/></svg></span>
           </a>
           <div class="paper">
-            <h3><span lang="en">CascadeFilter: Cost-Efficient Semantic Filtering with Joint Threshold Selection</span> <span class="venue-badge">arXiv 2026</span></h3>
-            <div class="publication-authors"><strong>Yanji He</strong>, Tao Zhong, Hongyang Chen, Xiaobo Zhang, Mingyu Yang, Wei Wang</div>
+            <h3><span lang="en">LM-mixup: Text Data Augmentation via Language Model based Mixup</span> <span class="venue-badge">COLM 2026</span></h3>
+            <div class="publication-authors">Zhijie Deng, Zhouan Shen, Ling Li, Yao Zhou, Zhaowei Zhu, <strong>Yanji He</strong>, Wei Wang, Jiaheng Wei</div>
             <div class="resources">
-              <a href="https://arxiv.org/abs/2611.08367"><svg aria-hidden="true"><use href="#resource-paper"/></svg>arXiv</a>
-              <a href="https://arxiv.org/pdf/2611.08367"><svg aria-hidden="true"><use href="#resource-paper"/></svg>PDF</a>
-              <button type="button" class="cite interactive" aria-label="BibTeX · CascadeFilter"><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
+              <a href="https://proceedings.colm.cc/paper_files/paper/2026/hash/79f3df7c69042580c3a90b745777e5cd-Abstract-Conference.html"><svg aria-hidden="true"><use href="#resource-paper"/></svg><span class="en">Paper</span><span class="zh">论文</span></a>
+              <a href="https://arxiv.org/abs/2510.20449"><svg aria-hidden="true"><use href="#resource-paper"/></svg>arXiv</a>
+              <a href="https://github.com/yuu250/LM-mixup"><svg aria-hidden="true" class="solid"><use href="#resource-code"/></svg><span class="en">Code</span><span class="zh">代码</span></a>
+              <button type="button" class="cite interactive" aria-label="BibTeX · LM-mixup"><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
             </div>
-            <p class="en">A small model checks relevant passages, then reads the full document if needed. CascadeFilter jointly selects two confidence thresholds to reduce calls to a larger model while limiting how often the two disagree.</p>
-            <p class="zh">小模型先读相关段落，必要时再读全文，仍难判断时才调用大模型。CascadeFilter 联合调整两个置信度阈值，在减少调用成本的同时，控制两个模型的判断分歧率。</p>
+            <p class="en">LM-Mixup combines incomplete or repetitive training examples on the same topic into a single clear instruction and a more informative answer.</p>
+            <p class="zh">LM-Mixup 将同一主题下内容零散或重复的多条训练样本合并，生成一条清晰的指令和更完整的回答。</p>
+          </div>
+        </article>
+
+        <article id="idea" data-tags="trust" data-book="Findings of the Association for Computational Linguistics: ACL 2026" data-year="2026">
+          <a class="zoom-figure" href="assets/figures/idea.png" aria-label="Enlarge figure · IDEA">
+            <img src="assets/figures/idea.webp" loading="lazy" alt="An example of inspecting and editing the factors behind a decision in IDEA.">
+            <span><svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+          <div class="paper">
+            <h3><span lang="en">IDEA: An Interpretable and Editable Decision-Making Framework for LLMs via Verbal-to-Numeric Calibration</span> <span class="venue-badge">ACL 2026 Findings</span></h3>
+            <div class="publication-authors"><strong>Yanji He</strong>, Yuxin Jiang, Yiwen Wu, Bo Huang, Jiaheng Wei, Wei Wang</div>
+            <div class="resources">
+              <a href="https://aclanthology.org/2026.findings-acl.2004/"><svg aria-hidden="true" class="solid"><use href="#resource-paper"/></svg><span class="en">Paper</span><span class="zh">论文</span></a>
+              <a href="https://arxiv.org/abs/2604.12573"><svg aria-hidden="true" class="solid"><use href="#resource-paper"/></svg>arXiv</a>
+              <button type="button" class="cite interactive" aria-label="BibTeX · IDEA"><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
+            </div>
+            <p class="en">IDEA turns a language model’s verbal judgments into calibrated probabilities. People can inspect the factors behind a decision and change their influence.</p>
+            <p class="zh">IDEA 将语言模型的文字判断转化为经过校准的概率，让人能够检查决策依据，并调整各因素的影响。</p>
           </div>
         </article>
       </div>
