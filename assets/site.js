@@ -179,8 +179,8 @@
     const bio = get('.biography '+text('.en','.zh'));
     const paragraphs = [...bio.querySelectorAll('p')].map(p => p.textContent);
     paragraphs.push(text(
-      'I study recursive self-improvement, post-training for long-horizon agents, trustworthy language models and AI for power semiconductor design.',
-      '我的研究方向包括递归自我改进、长程智能体后训练、可信大语言模型和 AI 辅助功率半导体器件设计。'
+      'Research interests include recursive self-improvement, post-training for long-horizon agents, trustworthy language models and AI for power semiconductor design.',
+      '研究方向包括递归自我改进、长程智能体后训练、可信大语言模型和 AI 辅助功率半导体器件设计。'
     ));
     copy(paragraphs.join('\n\n'),text('Bio','个人简介'));
   });
