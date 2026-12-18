@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 550" width="1040" height="550" role="img" aria-labelledby="title desc">
+  <title id="title">Automatic calibration of a silicon carbide MOSFET</title>
+  <desc id="desc">One hundred initial TCAD simulations span fourteen device parameters. A Gaussian process fitted to the principal components of the current–voltage curves predicts the curves and their uncertainty. Bayesian optimization proposes three new parameter sets per iteration. New simulations update the surrogate until the largest normalized error across three measured curves is below two percent. Plots are schematic.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8.8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10">
+      <path d="M0 0 10 5 0 10 2.5 5Z" fill="#334e68"/>
+    </marker>
+    <style>
+      text {font-family:Arial,Helvetica,sans-serif;fill:#17314d;text-anchor:middle}
+      .head {font-size:25px;font-weight:bold}
+      .caption {font-size:20px}
+      .label {font-size:16px;font-weight:bold}
+      .flow {stroke:#334e68;stroke-width:3;fill:none;stroke-linejoin:round;marker-end:url(#arrow)}
+      .axis {fill:none;stroke:#496078;stroke-width:2.2}
+      .grid {stroke:#cad7e4;stroke-dasharray:4 5;fill:none;stroke-width:1.4}
+      .panel {stroke-width:2}
+    </style>
+  </defs>
+  <rect width="1040" height="550" fill="white"/>
+  <g class="panel">
+    <rect x="14" y="60" width="302" height="285" rx="17" fill="#edf5ff" stroke="#82b4e5"/>
+    <rect x="369" y="60" width="302" height="285" rx="17" fill="#f4f1ff" stroke="#b6a2e7"/>
+    <rect x="724" y="60" width="302" height="285" rx="17" fill="#fff4e7" stroke="#ecad62"/>
+    <rect x="14" y="389" width="1012" height="147" rx="17" fill="#e8f8f5" stroke="#6fc1ae"/>
+  </g>
+  <g class="flow">
+    <path d="M875 59V38Q875 26 863 26H177Q165 26 165 38V54"/>
+    <path d="M322 202H362"/>
+    <path d="M677 202H717"/>
+    <path d="M165 346V383"/>
+  </g>
+  <rect x="300" y="8" width="440" height="34" fill="white"/>
+  <text x="520" y="33" font-size="21" font-weight="bold">Rerun TCAD with the new parameters</text>
+  <g class="head">
+    <text x="165" y="99" style="fill:#124e91">TCAD simulation</text>
+    <text x="520" y="99" style="fill:#60389f">Update surrogate</text>
+    <text x="875" y="99" style="fill:#9c4b0a">Bayesian optimization</text>
+  </g>
+  <!-- Schematic lateral SiC MOSFET cross section. -->
+  <g stroke="#305d8d" stroke-width="1.8">
+    <path d="M54 170H276V251H54Z" fill="#b7dcfa"/>
+    <path d="M54 170H276V219H54Z" fill="#def1ff"/>
+    <path d="M161 170H276V206H185Q161 206 161 188Z" fill="#f6c3b7"/>
+    <path d="M54 170H103V186H54ZM195 170H233V186H195Z" fill="#65bbdf"/>
+    <path d="M233 170H276V186H233Z" fill="#f6978a"/>
+    <rect x="121" y="163" width="83" height="7" fill="white"/>
+    <path d="M61 170V157H96V170M127 163V150H198V163M206 170V157H267V170" fill="#415d77"/>
+  </g>
+  <g class="label">
+    <text x="78" y="149">D</text><text x="163" y="142">G</text><text x="237" y="149">S</text>
+    <text x="105" y="210">n-epi</text><text x="221" y="201">p-well</text>
+    <text x="165" y="241">SiC substrate</text>
+  </g>
+  <g transform="translate(414 126)">
+    <path d="M0 2V125H218" class="axis"/>
+    <path d="M0 35H218M0 80H218" class="grid"/>
+    <path d="M0 110C27 104 50 91 75 55S111 19 139 15S182 5 218 4V52C176 49 169 52 146 55S110 77 79 94S31 117 0 121Z" fill="#d2bdf7"/>
+    <path d="M0 116C35 110 54 99 80 73S120 40 145 35S183 30 218 28" fill="none" stroke="#7843be" stroke-width="3.6"/>
+    <g stroke="white" stroke-width="2.5" fill="#57328d">
+      <circle cx="15" cy="115" r="5.5"/><circle cx="46" cy="101" r="5.5"/><circle cx="79" cy="72" r="5.5"/>
+      <circle cx="131" cy="44" r="5.5"/><circle cx="158" cy="32" r="5.5"/><circle cx="204" cy="27" r="5.5"/>
+    </g>
+  </g>
+  <g transform="translate(769 126)">
+    <path d="M0 2V125H218" class="axis"/>
+    <path d="M0 35H218M0 80H218" class="grid"/>
+    <path d="M0 120C18 119 21 44 44 44S63 97 78 97S94 11 117 11S133 105 151 105S166 58 184 58S197 104 218 113V125H0Z" fill="#ffe0ae"/>
+    <path d="M0 120C18 119 21 44 44 44S63 97 78 97S94 11 117 11S133 105 151 105S166 58 184 58S197 104 218 113" fill="none" stroke="#df821e" stroke-width="3.6"/>
+    <path d="M44 44V124M117 11V124M184 58V124" fill="none" stroke="#a5520d" stroke-dasharray="5 5" stroke-width="2.1"/>
+    <g fill="#b7550f" stroke="white" stroke-width="2.5">
+      <circle cx="44" cy="44" r="7"/><circle cx="117" cy="11" r="7"/><circle cx="184" cy="58" r="7"/>
+    </g>
+  </g>
+  <g class="caption">
+    <text x="165" y="290">14 model parameters</text>
+    <text x="165" y="319">100 initial simulations</text>
+    <text x="520" y="290">PCA + Gaussian process</text>
+    <text x="520" y="319">I–V curves and uncertainty</text>
+    <text x="875" y="290">Select 3 parameter sets</text>
+    <text x="875" y="319">per iteration</text>
+  </g>
+  <g transform="translate(52 407)">
+    <path d="M0 4V103H203" class="axis"/>
+    <path d="M0 103C30 91 49 47 83 31S154 18 198 13" fill="none" stroke="#008476" stroke-width="4"/>
+    <path d="M0 103C30 100 56 55 89 39S153 29 198 21" fill="none" stroke="#3376c5" stroke-width="4" stroke-dasharray="9 6"/>
+    <text x="-11" y="15" class="label">I</text><text x="215" y="109" class="label">V</text>
+  </g>
+  <text class="head" x="486" y="445" style="fill:#006f65">Compare I–V curves</text>
+  <path d="M303 480H344" stroke="#008476" stroke-width="4"/>
+  <path d="M496 480H537" stroke="#3376c5" stroke-width="4" stroke-dasharray="9 6"/>
+  <text class="caption" x="406" y="487">Measured</text>
+  <text class="caption" x="601" y="487">Simulated</text>
+  <path d="M703 412V513" stroke="#95cfc5" stroke-width="2"/>
+  <text class="caption" x="865" y="445">Stop when</text>
+  <text x="865" y="487" font-size="28" font-weight="bold" style="fill:#00675c">max NRMSE &lt; 2%</text>
+</svg>

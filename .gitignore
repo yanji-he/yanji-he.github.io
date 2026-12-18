@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+*.log
+*.aux
+*.tex
+*.pdf
+.env*
+node_modules/
+.vscode/
+.idea/

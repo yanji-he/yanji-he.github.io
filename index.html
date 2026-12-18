@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yanji He · 何言基</title>
+  <meta name="description" content="Yanji He (何言基), PhD student at HKUST (Guangzhou) and research intern at Meituan LongCat. Research on recursive self-improvement, long-horizon agents and reliable evaluation of language models.">
+  <meta name="author" content="Yanji He">
+  <link rel="canonical" href="https://yanji-he.github.io/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Yanji He · 何言基">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://yanji-he.github.io/">
+  <meta property="og:description" content="PhD student at HKUST (Guangzhou). I study how AI agents learn from their own work and how to evaluate their decisions.">
+  <meta property="og:image" content="https://yanji-he.github.io/assets/yanji-he.jpg?v=2">
+  <meta property="og:image:alt" content="Yanji He beside his research poster">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Yanji He",
+      "alternateName": "何言基",
+      "url": "https://yanji-he.github.io/",
+      "affiliation": {"@type":"CollegeOrUniversity","name":"The Hong Kong University of Science and Technology (Guangzhou)"},
+      "alumniOf": {"@type":"CollegeOrUniversity","name":"University of Electronic Science and Technology of China"},
+      "sameAs": ["https://github.com/leonbig", "https://aclanthology.org/people/yanji-he/"]
+    }
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/outfit-latin.woff2" crossorigin>
+  <script>
+    const root = document.documentElement;
+    try {
+      if (localStorage.getItem('yh-theme') === 'dark') root.dataset.theme = 'dark';
+      if (localStorage.getItem('yh-language') === 'zh-CN') root.lang = 'zh-CN';
+    } catch {}
+    root.classList.add('js');
+  </script>
+  <link rel="stylesheet" href="assets/site.css?v=2">
+  <script defer src="assets/site.js?v=2"></script>
+  <script defer src="assets/ocean.js"></script>
+</head>
+<body>
+  <!-- Profile, glass navigation and paper layout adapted from Rongsheng Wang's
+       https://github.com/w-r-s/w-r-s.github.io. Full credit in the footer. -->
+  <svg hidden aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="resource-code" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.9 10.8.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 .1.5 2.7 3.2 1.9.1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.1 0 0 1-.3 3.2 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.2-1.5 3.2-1.2 3.2-1.2.6 1.5.2 2.8.1 3.1.8.9 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.6 18.3.5 12 .5Z"></path>
+                  </symbol>
+  <symbol id="resource-paper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5z M14 3v6h5 M9 13h6M9 17h4"/></symbol>
+  <symbol id="resource-homepage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="scholar" viewBox="0 0 24 24"><path d="M2 8.5 12 4l10 4.5L12 13 2 8.5Zm4 2v6q6 5 12 0v-6m4-2v7"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12.5" height="12.5" rx="2.6"/><path d="M15.5 5.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8.5a2 2 0 0 0 2 2h.5"/></symbol>
+  <symbol id="quote" viewBox="0 0 24 24"><path d="M3 13h6V6H3v7c0 3 1 5 4 6m7-6h6V6h-6v7c0 3 1 5 4 6"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="m5 11 7-7 7 7M12 4v16"/></symbol>
+  </svg>
+  <a class="skip" href="#about"><span class="en">Skip to content</span><span class="zh">跳至正文</span></a>
+  <canvas id="whale-water" aria-hidden="true"></canvas>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <header class="glass-header">
+    <a class="glass-monogram" href="#about" aria-label="Yanji He"><img src="assets/mark.svg" width="40" height="40" alt="YH"></a>
+    <nav class="glass-nav" aria-label="Navigation">
+      <span class="glass-nav-indicator" aria-hidden="true"></span>
+      <a href="#about" aria-current="location"><span class="en">About</span><span class="zh">简介</span></a>
+      <a href="#news"><span class="en">News</span><span class="zh">动态</span></a>
+      <a href="#research"><span class="en">Research</span><span class="zh">论文</span></a>
+      <a href="#experience"><span class="en">Experience</span><span class="zh">经历</span></a>
+    </nav>
+    <div class="preferences interactive">
+      <button class="language-toggle" type="button"><span lang="zh-CN" class="en">中文</span><span lang="en" class="zh">EN</span></button>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="academic-content">
+    <section id="about" class="profile" aria-labelledby="profile-name">
+      <aside>
+        <div class="portrait-frame">
+          <img src="assets/yanji-he.jpg?v=2" width="944" height="944" fetchpriority="high" alt="Yanji He · 何言基">
+          <nav class="portrait-dock" aria-label="Contact">
+            <a href="mailto:yhe720@connect.hkust-gz.edu.cn" aria-label="Email" title="Email"><svg aria-hidden="true"><use href="#mail"/></svg></a>
+            <a href="https://github.com/leonbig" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" class="solid"><use href="#resource-code"/></svg></a>
+            <a href="https://aclanthology.org/people/yanji-he/" aria-label="ACL Anthology" title="ACL Anthology"><svg aria-hidden="true"><use href="#scholar"/></svg></a>
+          </nav>
+        </div>
+        <div class="profile-meta">
+          <a href="mailto:yhe720@connect.hkust-gz.edu.cn">yhe720@connect.hkust-gz.edu.cn</a>
+          <button class="interactive icon-button" id="copy-mail" type="button" aria-label="Copy email"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+        </div>
+      </aside>
+      <div class="biography">
+        <div class="profile-names">
+          <h1 id="profile-name"><span lang="en">Yanji He</span> <span lang="zh-CN">何言基</span></h1>
+          <button class="interactive icon-button" id="copy-bio" type="button" aria-label="Copy short bio"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+        </div>
+        <div class="en" lang="en">
+          <p>I'm a PhD student in <a href="https://dsa.hkust-gz.edu.cn/">Data Science and Analytics</a> at <a href="https://www.hkust-gz.edu.cn/">HKUST (Guangzhou)</a>, advised by <a href="https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page/WANG-Wei/weiwcs">Prof. Wei Wang</a>. I'm also a research intern with the <a href="https://longcat.ai/">LongCat</a> team at Meituan.</p>
+          <p>I study <strong>recursive self-improvement</strong> in AI agents. In <a href="#reach">Training Beyond Reach</a>, an agent learns from its own circuit repairs, then designs better circuits that set the targets for its next round of training.</p>
+          <p>I also study how agents <a href="#interlock">follow through on long, multi-step tasks</a> and when we can <a href="#hidden">trust a language model's judgment</a>.</p>
+        </div>
+        <div class="zh" lang="zh-CN">
+          <p>我是何言基，现为<a href="https://www.hkust-gz.edu.cn/">香港科技大学（广州）</a><a href="https://dsa.hkust-gz.edu.cn/">数据科学与分析学域</a>博士生，师从<a href="https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page/WANG-Wei/weiwcs">王炜教授</a>，目前在美团 <a href="https://longcat.ai/">LongCat</a> 团队从事大模型后训练研究。</p>
+          <p>我主要研究智能体的<strong>递归自我改进（RSI）</strong>。在 <a href="#reach">Training Beyond Reach</a> 中，智能体先从自己的电路修复经验中学习，再设计出性能更好的电路。新电路达到的指标，成为下一轮训练的目标。</p>
+          <p>我也研究智能体如何<a href="#interlock">完成长程任务</a>，以及<a href="#hidden">如何评估大模型评分的可靠性</a>。</p>
+        </div>
+      </div>
+    </section>
+    <section id="news" aria-labelledby="news-title">
+      <h2 id="news-title"><span class="en">News</span><span class="zh">近期动态</span></h2>
+      <ul class="updates">
+        <li><time datetime="2026-12"><span class="en">Dec 2026</span><span class="zh">2026 年 12 月</span></time>
+          <span class="en"><a href="#reach">Training Beyond Reach</a> and <a href="#interlock">Interlock</a> were accepted at <strong>ICLR 2027</strong>.</span>
+          <span class="zh"><a href="#reach">Training Beyond Reach</a> 和 <a href="#interlock">Interlock</a> 获 <strong>ICLR 2027</strong> 录用。</span></li>
+        <li><time datetime="2026-12"><span class="en">Dec 2026</span><span class="zh">2026 年 12 月</span></time>
+          <span class="en">The extended version of <a href="#hidden">Hidden Confidence</a> (<strong>AAAI 2027</strong>) is now on <a href="https://arxiv.org/abs/2612.24822">arXiv</a>.</span>
+          <span class="zh"><a href="#hidden">Hidden Confidence</a>（<strong>AAAI 2027</strong>）扩展版已在 <a href="https://arxiv.org/abs/2612.24822">arXiv</a> 上公开。</span></li>
+        <li><time datetime="2026-10"><span class="en">Oct 2026</span><span class="zh">2026 年 10 月</span></time>
+          <span class="en">Our benchmark <a href="#docfollow">DocFollow</a> appeared in the main proceedings of <strong>EMNLP 2026</strong>.</span>
+          <span class="zh">长文本指令遵循评测 <a href="#docfollow">DocFollow</a> 发表在 <strong>EMNLP 2026 主会</strong>。</span></li>
+        <li><time datetime="2026-07"><span class="en">Jul 2026</span><span class="zh">2026 年 7 月</span></time>
+          <span class="en"><a href="#idea">IDEA</a> appeared in <strong>Findings of ACL 2026</strong>.</span>
+          <span class="zh">关于可解释决策的研究 <a href="#idea">IDEA</a> 发表在 <strong>Findings of ACL 2026</strong>。</span></li>
+        <li><time datetime="2026-06"><span class="en">Jun 2026</span><span class="zh">2026 年 6 月</span></time>
+          <span class="en">I joined <a href="#experience">Meituan LongCat</a> to work on post-training for long-horizon agents.</span>
+          <span class="zh">加入<a href="#experience">美团 LongCat</a> 团队，研究长程智能体的后训练。</span></li>
+      </ul>
+    </section>
+    <section id="research" aria-labelledby="research-title">
+      <div class="section-heading">
+        <h2 id="research-title"><span class="en">Publications</span><span class="zh">研究论文</span></h2>
+        <small><sup>*</sup> <span class="en">Equal contribution</span><span class="zh">共同第一作者</span></small>
+      </div>
+      <div id="tagFilter" class="tag-filter interactive" role="group" aria-label="Filter publications">
+        <button type="button" data-filter="all" aria-pressed="true"><span class="en">All</span><span class="zh">全部</span></button>
+        <button type="button" data-filter="agents" aria-pressed="false"><span class="en">Agents</span><span class="zh">智能体</span></button>
+        <button type="button" data-filter="trust" aria-pressed="false"><span class="en">Trustworthy LLMs</span><span class="zh">可信大模型</span></button>
+        <button type="button" data-filter="science" aria-pressed="false"><span class="en">AI for Science</span><span class="zh">AI 科研</span></button>
+      </div>
+      <div id="publications">
+        <article id="reach" data-tags="agents science" data-book="International Conference on Learning Representations" data-year="2027">
+          <a class="zoom-figure" href="assets/figures/reach.png" aria-label="Enlarge figure · Training Beyond Reach">
+            <img src="assets/figures/reach.webp" loading="lazy" alt="The recursive training loop, from verified circuits to new performance targets.">
+            <span><svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+          <div class="paper">
+            <h3><span lang="en">Training Beyond Reach: Recursive Self-Improvement with Verifiable Circuit Tasks</span> <span class="venue-badge">ICLR 2027</span></h3>
+            <div class="publication-authors"><strong>Yanji He</strong>, Mengyao Zhao, Tao Zhong, Hansi Yang, Jiayuan Zhang, Siyang Liu, Weifeng Sun, Long Zhang, Wei Wang</div>
+            <div class="resources">
+
+              <button type="button" class="cite interactive" aria-label="BibTeX · Training Beyond Reach"><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
+            </div>
+            <p class="en">VERA turns verified circuits into repair tasks, learns from successful edits and searches for circuits that meet stricter specifications.</p>
+            <p class="zh">VERA 用已验证电路生成修复任务，从智能体自己的成功解法中筛选有效操作，再用改进后的电路提高下一轮训练目标。</p>
+          </div>
+        </article>
+
+        <article id="interlock" data-tags="agents" data-book="International Conference on Learning Representations" data-year="2027">
+          <a class="zoom-figure" href="assets/figures/interlock.png" aria-label="Enlarge figure · Interlock">
+            <img src="assets/figures/interlock.webp" loading="lazy" alt="Interlock maps decisions and dependencies across files, then checks the completed work.">
+            <span><svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+          <div class="paper">
+            <h3><span lang="en">Interlock: From Local Correctness to Task Completion in Long-Horizon Agents</span> <span class="venue-badge">ICLR 2027</span></h3>
+            <div class="publication-authors">Linji Hao<sup>*</sup>, <strong>Yanji He</strong><sup>*</sup>, Zihan Wang, Hansi Yang, Jiayuan Zhang, Hongyan Hao, Xierui Song, Yan Feng, Han Wu</div>
+            <div class="resources">
+              <a href="https://arxiv.org/abs/2610.19686"><svg aria-hidden="true" class="solid"><use href="#resource-paper"/></svg>arXiv</a>
+              <button type="button" class="cite interactive" aria-label="BibTeX · Interlock"><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
+            </div>
+            <p class="en">An agent can update a project schedule and still leave the budget out of date. Interlock checks whether each decision is reflected in every affected file.</p>
+            <p class="zh">智能体调整了项目排期，却可能漏改预算。Interlock 把相关文件和约束连在一起，逐项检查每个决策是否落实。</p>
+          </div>
+        </article>
+
+        <article id="hidden" data-tags="trust" data-book="AAAI Conference on Artificial Intelligence" data-year="2027">
+          <a class="zoom-figure" href="assets/figures/hidden.png" aria-label="Enlarge figure · Hidden Confidence">
+            <img src="assets/figures/hidden.webp" loading="lazy" alt="Hidden Confidence selects a scoring model and decides which judgments to defer.">
+            <span><svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+          <div class="paper">
+            <h3><span lang="en">Hidden Confidence: Certified LLM Judgment via Adaptive Representation Search</span> <span class="venue-badge">AAAI 2027</span></h3>
+            <div class="publication-authors"><strong>Yanji He</strong>, Tao Zhong, Wei Wang</div>
+            <div class="resources">
+              <a href="https://hidden-confidence.github.io/"><svg aria-hidden="true" class="solid"><use href="#resource-homepage"/></svg><span class="en">Project</span><span class="zh">项目主页</span></a>
+              <a href="https://arxiv.org/abs/2612.24822"><svg aria-hidden="true" class="solid"><use href="#resource-paper"/></svg><span class="en">Paper</span><span class="zh">论文</span></a>
+              <button type="button" class="cite interactive" aria-label="BibTeX · Hidden Confidence"><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
+            </div>
+            <p class="en">We use a language model’s internal representations to identify which judgments meet a target error bound and which need human review.</p>
+            <p class="zh">利用语言模型的内部表征，判断哪些评分满足给定的误差要求，哪些需要人工复核。</p>
+          </div>
+        </article>
+
+        <article id="docfollow" data-tags="trust" data-book="Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing" data-year="2026">
+          <a class="zoom-figure" href="assets/figures/docfollow.png" aria-label="Enlarge figure · DocFollow">
+            <img src="assets/figures/docfollow.webp" loading="lazy" alt="DocFollow combines topic changes with four levels of rewriting constraints.">
+            <span><svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+          <div class="paper">
+            <h3><span lang="en">DocFollow: A Hierarchical Fine-Grained Constraints Following Benchmark in Long Contexts for LLMs</span> <span class="venue-badge">EMNLP 2026 Main</span></h3>
+            <div class="publication-authors"><strong>Yanji He</strong><sup>*</sup>, Zhao Yang<sup>*</sup>, Yuxin Jiang, Yiqian Yang, Jiaheng Wei, Wei Wang</div>
+            <div class="resources">
+              <a href="https://aclanthology.org/2026.emnlp-main.261/"><svg aria-hidden="true" class="solid"><use href="#resource-paper"/></svg><span class="en">Paper</span><span class="zh">论文</span></a>
+              <a href="https://github.com/leonbig/DocFollow"><svg aria-hidden="true" class="solid"><use href="#resource-code"/></svg><span class="en">Code</span><span class="zh">代码</span></a>
+              <button type="button" class="cite interactive" aria-label="BibTeX · DocFollow"><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
+            </div>
+            <p class="en">DocFollow tests whether a model can rewrite a long document while preserving details such as which entities are related and how.</p>
+            <p class="zh">DocFollow 评测模型改写长文时能否满足细粒度要求，例如保留原文中人物、机构等实体之间的关系。</p>
+          </div>
+        </article>
+
+        <article id="idea" data-tags="trust" data-book="Findings of the Association for Computational Linguistics: ACL 2026" data-year="2026">
+          <a class="zoom-figure" href="assets/figures/idea.png" aria-label="Enlarge figure · IDEA">
+            <img src="assets/figures/idea.webp" loading="lazy" alt="An example of inspecting and editing the factors behind a decision in IDEA.">
+            <span><svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+          <div class="paper">
+            <h3><span lang="en">IDEA: An Interpretable and Editable Decision-Making Framework for LLMs via Verbal-to-Numeric Calibration</span> <span class="venue-badge">ACL 2026 Findings</span></h3>
+            <div class="publication-authors"><strong>Yanji He</strong>, Yuxin Jiang, Yiwen Wu, Bo Huang, Jiaheng Wei, Wei Wang</div>
+            <div class="resources">
+              <a href="https://aclanthology.org/2026.findings-acl.2004/"><svg aria-hidden="true" class="solid"><use href="#resource-paper"/></svg><span class="en">Paper</span><span class="zh">论文</span></a>
+              <a href="https://arxiv.org/abs/2604.12573"><svg aria-hidden="true" class="solid"><use href="#resource-paper"/></svg>arXiv</a>
+              <button type="button" class="cite interactive" aria-label="BibTeX · IDEA"><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
+            </div>
+            <p class="en">IDEA turns a language model’s verbal judgments into calibrated probabilities. People can inspect the factors behind a decision and change their influence.</p>
+            <p class="zh">IDEA 将语言模型的文字判断转化为经过校准的概率，让人能够检查决策依据，并调整各因素的影响。</p>
+          </div>
+        </article>
+
+        <article id="tcad" data-tags="science" data-book="Science China Information Sciences" data-year="2026">
+          <a class="zoom-figure" href="assets/figures/tcad.svg" aria-label="Enlarge figure · Automatic TCAD Calibration Based on Bayesian Optimization for SiC MOSFET">
+            <img src="assets/figures/tcad.svg" loading="lazy" alt="Schematic of the TCAD calibration loop using a Gaussian process and Bayesian optimization.">
+            <span><svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+          <div class="paper">
+            <h3><span lang="en">Automatic TCAD Calibration Based on Bayesian Optimization for SiC MOSFET</span> <span class="venue-badge">SCIS 2026</span></h3>
+            <div class="publication-authors">Mengyao Zhao<sup>*</sup>, <strong>Yanji He</strong><sup>*</sup>, Zhenya Wang, Yong Gu, Tianchun Nie, Yu Huang, Runhua Huang, Song Bai, Haining Shi, Wei Wang, Jiaxing Wei, Sheng Li, Yongjia Li, Jie Ma, Siyang Liu, Long Zhang, Weifeng Sun</div>
+            <div class="resources">
+              <a href="https://doi.org/10.1007/s11432-025-4974-4"><svg aria-hidden="true" class="solid"><use href="#resource-paper"/></svg><span class="en">Paper</span><span class="zh">论文</span></a>
+              <button type="button" class="cite interactive" aria-label="BibTeX · Automatic TCAD Calibration Based on Bayesian Optimization for SiC MOSFET"><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
+            </div>
+            <p class="en">We use Bayesian optimization to select the next device simulation, bringing simulated current–voltage curves closer to measurements with fewer runs.</p>
+            <p class="zh">通过贝叶斯优化选择下一组仿真参数，用更少的仿真次数使碳化硅器件的电流–电压曲线贴近实测结果。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title"><span class="en">Experience &amp; Education</span><span class="zh">经历与教育</span></h2>
+      <ul class="experience-list">
+        <li>
+          <img src="assets/longcat.png" alt="" width="52" height="52" loading="lazy">
+          <div>
+            <h3><a href="https://longcat.ai/"><span class="en">Meituan · LongCat</span><span class="zh">美团 · LongCat</span></a></h3>
+            <p class="en">Research Intern · Post-training for coding and workplace agents</p>
+            <p class="zh">大模型算法实习生 · 代码与办公协作智能体后训练</p>
+          </div>
+          <span class="period"><span class="en">Jun 2026 – Present</span><span class="zh">2026.06 – 至今</span></span>
+        </li>
+        <li>
+          <img src="assets/hkust.png" alt="" width="52" height="52" loading="lazy">
+          <div>
+            <h3><a href="https://www.hkust-gz.edu.cn/"><span class="en">The Hong Kong University of Science and Technology (Guangzhou)</span><span class="zh">香港科技大学（广州）</span></a></h3>
+            <p class="en">PhD student in Data Science and Analytics · Advised by Prof. Wei Wang</p>
+            <p class="zh">数据科学与分析学域博士生 · 导师王炜教授</p>
+          </div>
+          <span class="period"><span class="en">Sep 2023 – Present</span><span class="zh">2023.09 – 至今</span></span>
+        </li>
+        <li>
+          <img src="assets/uestc.png" class="uestc" alt="" width="52" height="52" loading="lazy">
+          <div>
+            <h3><a href="https://en.uestc.edu.cn/"><span class="en">University of Electronic Science and Technology of China</span><span class="zh">电子科技大学</span></a></h3>
+            <p class="en">Bachelor’s degree in Cyberspace Security</p>
+            <p class="zh">网络空间安全专业 · 学士</p>
+          </div>
+          <span class="period"><span class="en">Sep 2019 – Jun 2023</span><span class="zh">2019.09 – 2023.06</span></span>
+        </li>
+      </ul>
+    </section>
+    <section id="honors">
+      <h2><span class="en">Honors</span><span class="zh">荣誉奖项</span></h2>
+      <ul class="updates">
+        <li><span class="event-date">2022</span><span class="en">National Second Prize, China Undergraduate Mathematical Contest in Modeling</span><span class="zh">全国大学生数学建模竞赛国家二等奖</span></li>
+        <li><span class="event-date">2019 – 2023</span><span class="en">Model Student Scholarship, UESTC · Four consecutive years</span><span class="zh">电子科技大学标兵学生奖学金，连续四年</span></li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <div class="contact">
+      <h2><span class="en">Get in touch</span><span class="zh">联系我</span></h2>
+      <a href="mailto:yhe720@connect.hkust-gz.edu.cn">yhe720@connect.hkust-gz.edu.cn</a>
+    </div>
+    <img src="assets/guangzhou.svg" class="skyline" alt="" loading="lazy">
+    <div class="credits">
+      <span>© 2026 Yanji He <span aria-hidden="true"> · </span><a href="https://github.com/yanji-he/yanji-he.github.io"><span class="en">Site source</span><span class="zh">本站源码</span></a></span>
+      <span class="en">Adapted from <a href="https://w-r-s.github.io/">Rongsheng Wang’s</a> <a href="https://github.com/w-r-s/w-r-s.github.io">homepage template</a>.</span>
+      <span class="zh">本站改编自<a href="https://w-r-s.github.io/">王荣胜</a>的<a href="https://github.com/w-r-s/w-r-s.github.io">个人主页模板（源代码）</a>。</span>
+    </div>
+  </footer>
+  <a id="backToTop" href="#about" aria-label="Back to top"><svg aria-hidden="true"><use href="#up"/></svg></a>
+  <dialog id="details" aria-labelledby="details-title">
+    <div class="dialog-head">
+      <h3 id="details-title"></h3>
+      <button type="button" id="close-dialog" aria-label="Close" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <div class="dialog-body"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>
