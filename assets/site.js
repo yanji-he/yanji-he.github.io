@@ -25,13 +25,18 @@
   let queued = false;
   function update() {
     queued = false;
-    let active = links[0];
-    for (const link of links) {
+    const visibleLinks = links.filter(link => link.offsetWidth);
+    let active = visibleLinks[0];
+    for (const link of visibleLinks) {
       if (get(link.hash).getBoundingClientRect().top <= 135) active = link;
     }
     const max = document.documentElement.scrollHeight - innerHeight;
-    if (max > 0 && scrollY >= max - 4) active = links.at(-1);
-    select(active);
+    if (max > 0 && scrollY >= max - 4) {
+      // The final sections can share the same scroll position on tall screens.
+      active = visibleLinks.find(link => link.hash === location.hash &&
+        get(link.hash).getBoundingClientRect().top >= 88) || visibleLinks.at(-1);
+    }
+    if (active) select(active);
     progress.style.transform = 'scaleX(' + (max > 0 ? Math.max(0, Math.min(1,scrollY / max)) : 0) + ')';
     top.classList.toggle('visible',scrollY > 460);
   }
@@ -54,6 +59,7 @@
     label(get('#close-dialog'),text('Close','关闭'));
     label(top,text('Back to top','回到顶部'));
     get('#tagFilter').setAttribute('aria-label',text('Filter publications','按方向筛选论文'));
+    updateExport();
     get('.glass-nav').setAttribute('aria-label',text('Main navigation','主导航'));
     get('.portrait-dock').setAttribute('aria-label',text('Contact and profiles','联系方式与个人资料'));
     papers.forEach(paper => {
@@ -79,6 +85,7 @@
   function filter(tag) {
     for (const button of filters) button.setAttribute('aria-pressed',String(button.dataset.filter === tag));
     for (const paper of papers) paper.hidden = !matches(paper,tag);
+    updateExport();
     schedule();
   }
   filters.forEach(button => {
@@ -104,7 +111,10 @@
   }
   document.querySelectorAll('a[href^="#"]').forEach(link =>
     link.addEventListener('click',() => reveal(link.hash)));
-  addEventListener('hashchange', () => reveal(location.hash));
+  addEventListener('hashchange', () => {
+    reveal(location.hash);
+    schedule();
+  });
 
   function openDialog(title, ...nodes) {
     get('#details-title').textContent = title;
@@ -187,6 +197,15 @@
     const lines = Object.entries(fields).map(([k,v])=>'  '+k+' = {'+v+'}');
     const type = extra.eprint ? 'misc' : journal ? 'article' : 'inproceedings';
     return '@' + type + '{' + key + ',\n' + lines.join(',\n') + '\n}';
+  }
+  function updateExport() {
+    const link = get('#export-bibtex');
+    const entries = papers.filter(paper => !paper.hidden).map(bibtex);
+    const count = entries.length;
+    link.href = 'data:application/x-bibtex;charset=utf-8,' + encodeURIComponent(entries.join('\n\n') + '\n');
+    get('#export-count').textContent = '(' + count + ')';
+    label(link, text('Download BibTeX for ' + count + (count === 1 ? ' paper' : ' papers'),
+      '下载当前 ' + count + ' 篇论文的 BibTeX'));
   }
   papers.forEach(paper => {
     const figure = paper.querySelector('.zoom-figure');

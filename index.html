@@ -26,7 +26,7 @@
       "url": "https://yanji-he.github.io/",
       "affiliation": {"@type":"CollegeOrUniversity","name":"The Hong Kong University of Science and Technology (Guangzhou)"},
       "alumniOf": {"@type":"CollegeOrUniversity","name":"University of Electronic Science and Technology of China"},
-      "sameAs": ["https://github.com/leonbig", "https://aclanthology.org/people/yanji-he/"]
+      "sameAs": ["https://github.com/leonbig", "https://aclanthology.org/people/yanji-he/", "https://dblp.org/pid/420/1556.html"]
     }
   }
   </script>
@@ -40,8 +40,8 @@
     } catch {}
     root.classList.add('js');
   </script>
-  <link rel="stylesheet" href="assets/site.css?v=4">
-  <script defer src="assets/site.js?v=6"></script>
+  <link rel="stylesheet" href="assets/site.css?v=5">
+  <script defer src="assets/site.js?v=7"></script>
   <script defer src="assets/ocean.js"></script>
 </head>
 <body>
@@ -53,6 +53,9 @@
                   </symbol>
   <symbol id="resource-paper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5z M14 3v6h5 M9 13h6M9 17h4"/></symbol>
   <symbol id="resource-homepage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></symbol>
+  <symbol id="dataset" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 4 16 4 16 0v-13M4 12c0 4 16 4 16 0"/></symbol>
+  <symbol id="model" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
   <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
   <symbol id="scholar" viewBox="0 0 24 24"><path d="M2 8.5 12 4l10 4.5L12 13 2 8.5Zm4 2v6q6 5 12 0v-6m4-2v7"/></symbol>
   <symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12.5" height="12.5" rx="2.6"/><path d="M15.5 5.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8.5a2 2 0 0 0 2 2h.5"/></symbol>
@@ -72,6 +75,8 @@
       <a href="#news"><span class="en">News</span><span class="zh">动态</span></a>
       <a href="#research"><span class="en">Research</span><span class="zh">论文</span></a>
       <a href="#experience"><span class="en">Experience</span><span class="zh">经历</span></a>
+      <a href="#honors"><span class="en">Honors</span><span class="zh">荣誉</span></a>
+      <a href="#service"><span class="en">Service</span><span class="zh">服务</span></a>
       <a class="cv-nav en" href="cv/Yanji_He_CV_EN.pdf" hreflang="en" type="application/pdf" rel="nofollow">CV</a>
       <a class="cv-nav zh" href="cv/何言基_简历_2026.pdf" hreflang="zh-CN" type="application/pdf" rel="nofollow">简历</a>
     </nav>
@@ -148,7 +153,11 @@
     <section id="research" aria-labelledby="research-title">
       <div class="section-heading">
         <h2 id="research-title"><span class="en">Publications</span><span class="zh">研究论文</span></h2>
-        <small><sup>*</sup> <span class="en">Equal contribution</span><span class="zh">共同第一作者</span></small>
+        <div class="resources publication-tools">
+          <small><sup>*</sup> <span class="en">Equal contribution</span><span class="zh">共同第一作者</span></small>
+          <a href="https://dblp.org/pid/420/1556.html" rel="me">DBLP<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <a id="export-bibtex" class="interactive" download="Yanji-He.bib"><svg aria-hidden="true"><use href="#download"/></svg>BibTeX <span id="export-count"></span></a>
+        </div>
       </div>
       <div id="tagFilter" class="tag-filter interactive" role="group" aria-label="Filter publications">
         <button type="button" data-filter="all" aria-pressed="true"><span class="en">All</span><span class="zh">全部</span></button>
@@ -221,6 +230,7 @@
             <div class="resources">
               <a href="https://arxiv.org/abs/2611.08367"><svg aria-hidden="true"><use href="#resource-paper"/></svg>arXiv</a>
               <a href="https://arxiv.org/pdf/2611.08367"><svg aria-hidden="true"><use href="#resource-paper"/></svg>PDF</a>
+              <a href="https://github.com/oceanusXXD/cascade"><svg aria-hidden="true" class="solid"><use href="#resource-code"/></svg><span class="en">Code</span><span class="zh">代码</span></a>
               <button type="button" class="cite interactive" aria-label="BibTeX · CascadeFilter"><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
             </div>
             <p class="en">A small model checks relevant passages, then reads the full document if needed. CascadeFilter jointly selects two confidence thresholds to reduce calls to a larger model while limiting how often the two disagree.</p>
@@ -239,6 +249,7 @@
             <div class="resources">
               <a href="https://aclanthology.org/2026.emnlp-main.261/"><svg aria-hidden="true" class="solid"><use href="#resource-paper"/></svg><span class="en">Paper</span><span class="zh">论文</span></a>
               <a href="https://github.com/leonbig/DocFollow"><svg aria-hidden="true" class="solid"><use href="#resource-code"/></svg><span class="en">Code</span><span class="zh">代码</span></a>
+              <a href="https://github.com/leonbig/DocFollow/tree/main/datasets/documents"><svg aria-hidden="true"><use href="#dataset"/></svg><span class="en">Source documents</span><span class="zh">原始文档</span></a>
               <button type="button" class="cite interactive" aria-label="BibTeX · DocFollow"><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
             </div>
             <p class="en">DocFollow tests whether a model can rewrite a long document while preserving details such as which entities are related and how.</p>
@@ -256,6 +267,7 @@
             <div class="publication-authors">Mengyao Zhao<sup>*</sup>, <strong>Yanji He</strong><sup>*</sup>, Zhenya Wang, Yong Gu, Tianchun Nie, Yu Huang, Runhua Huang, Song Bai, Haining Shi, Wei Wang, Jiaxing Wei, Sheng Li, Yongjia Li, Jie Ma, Siyang Liu, Long Zhang, Weifeng Sun</div>
             <div class="resources">
               <a href="https://doi.org/10.1007/s11432-025-4974-4"><svg aria-hidden="true" class="solid"><use href="#resource-paper"/></svg><span class="en">Paper</span><span class="zh">论文</span></a>
+              <a href="https://static-content.springer.com/esm/art%3A10.1007%2Fs11432-025-4974-4/MediaObjects/11432_2025_4974_MOESM1_ESM.pdf"><svg aria-hidden="true"><use href="#resource-paper"/></svg><span class="en">Supplement</span><span class="zh">补充材料</span></a>
               <button type="button" class="cite interactive" aria-label="BibTeX · Automatic TCAD Calibration Based on Bayesian Optimization for SiC MOSFET"><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
             </div>
             <p class="en">We use Bayesian optimization to select the next device simulation, bringing simulated current–voltage curves closer to measurements with fewer runs.</p>
@@ -275,6 +287,8 @@
               <a href="https://proceedings.colm.cc/paper_files/paper/2026/hash/79f3df7c69042580c3a90b745777e5cd-Abstract-Conference.html"><svg aria-hidden="true"><use href="#resource-paper"/></svg><span class="en">Paper</span><span class="zh">论文</span></a>
               <a href="https://arxiv.org/abs/2510.20449"><svg aria-hidden="true"><use href="#resource-paper"/></svg>arXiv</a>
               <a href="https://github.com/yuu250/LM-mixup"><svg aria-hidden="true" class="solid"><use href="#resource-code"/></svg><span class="en">Code</span><span class="zh">代码</span></a>
+              <a href="https://huggingface.co/datasets/dokiik/MIXTURE"><svg aria-hidden="true"><use href="#dataset"/></svg><span class="en">Dataset</span><span class="zh">数据集</span></a>
+              <a href="https://huggingface.co/dokiik/LM-Mixup-1.5B"><svg aria-hidden="true"><use href="#model"/></svg><span class="en">Model</span><span class="zh">模型</span></a>
               <button type="button" class="cite interactive" aria-label="BibTeX · LM-mixup"><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
             </div>
             <p class="en">LM-Mixup combines incomplete or repetitive training examples on the same topic into a single clear instruction and a more informative answer.</p>
@@ -323,7 +337,10 @@
           <span class="period"><span class="en">Sep 2023 – Present</span><span class="zh">2023.09 – 至今</span></span>
         </li>
         <li>
-          <img src="assets/uestc.png" class="uestc" alt="" width="52" height="52" loading="lazy">
+          <picture>
+            <source type="image/webp" srcset="assets/uestc.webp">
+            <img src="assets/uestc.png?v=2" alt="" width="52" height="52" loading="lazy">
+          </picture>
           <div>
             <h3><a href="https://en.uestc.edu.cn/"><span class="en">University of Electronic Science and Technology of China</span><span class="zh">电子科技大学</span></a></h3>
             <p class="en">Bachelor’s degree in Cyberspace Security</p>
@@ -333,11 +350,26 @@
         </li>
       </ul>
     </section>
-    <section id="honors">
-      <h2><span class="en">Honors</span><span class="zh">荣誉奖项</span></h2>
+    <section id="honors" aria-labelledby="honors-title">
+      <h2 id="honors-title"><span class="en">Honors &amp; Grants</span><span class="zh">荣誉与资助</span></h2>
       <ul class="updates">
+        <li><span class="event-date">RTG</span><span class="en">Research Travel Grant, HKUST (Guangzhou)</span><span class="zh">香港科技大学（广州）校级科研差旅资助</span></li>
+        <li><span class="event-date">DSA RTG</span><span class="en">Student Research Travel Grant, Data Science and Analytics Thrust, HKUST (Guangzhou)</span><span class="zh">香港科技大学（广州）数据科学与分析学域学生科研差旅专项经费</span></li>
         <li><span class="event-date">2022</span><span class="en">National Second Prize, China Undergraduate Mathematical Contest in Modeling</span><span class="zh">全国大学生数学建模竞赛国家二等奖</span></li>
         <li><span class="event-date">2019 – 2023</span><span class="en">Model Student Scholarship, UESTC · Four consecutive years</span><span class="zh">电子科技大学标兵学生奖学金，连续四年</span></li>
+      </ul>
+    </section>
+    <section id="service" aria-labelledby="service-title">
+      <h2 id="service-title"><span class="en">Academic Service</span><span class="zh">学术服务</span></h2>
+      <ul class="updates">
+        <li>
+          <span class="event-date"><span class="en">ARR reviewer</span><span class="zh">ARR 审稿人</span></span>
+          <span><a href="https://aclrollingreview.org/">ACL Rolling Review</a> <span class="en">(ACL, EMNLP, NAACL, COLING)</span><span class="zh">（ACL、EMNLP、NAACL、COLING）</span></span>
+        </li>
+        <li>
+          <span class="event-date"><span class="en">Reviewer</span><span class="zh">会议审稿人</span></span>
+          <span class="en">AAAI, ICLR, CVPR</span><span class="zh">AAAI、ICLR、CVPR</span>
+        </li>
       </ul>
     </section>
   </main>
